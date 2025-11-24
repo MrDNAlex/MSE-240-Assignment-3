@@ -16,6 +16,8 @@ import os
 # map imports
 from datastructures.map.unsorted_table_map import UnsortedTableMap
 from datastructures.map.sorted_table_map import SortedTableMap
+from datastructures.map.chain_hash_map import ChainHashMap
+from datastructures.map.probe_hash_map import ProbeHashMap
 
 # priority queue imports
 from datastructures.priority_queue.unsorted_priority_queue import UnsortedPriorityQueue
@@ -43,11 +45,9 @@ def initialize_dictionary(strategy : str):
     elif strategy == "avl_tree":
         return AVLTreeMap()
     elif strategy == "chain_hashmap":
-        # TODO: Hashmap with chaining
-        raise NotImplementedError(f"Dictionary strategy '{strategy}' not implemented.")
+        return ChainHashMap()
     elif strategy == "probe_hashmap":
-        # TODO: Hashmap with Probing
-        raise NotImplementedError(f"Dictionary strategy '{strategy}' not implemented.")
+        return ProbeHashMap()
     elif strategy == "builtin_dict":
         # TODO: Python's built-in dictionary
         raise NotImplementedError(f"Dictionary strategy '{strategy}' not implemented.")
