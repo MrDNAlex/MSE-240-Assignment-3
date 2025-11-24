@@ -223,7 +223,52 @@ def dictionary_experiment_1(dataframe, print_output=True):
                 print(f"\t{result_populating['add_n']} adds took an average of {result_populating['add_time_avg_ns']}ns")
     save_results_to_csv(results, "dictionary", "experiment1")
 
-   
+def average_results(results: list[list[dict]]):
+    """average_results
+    
+    Creates an average data set list from a list of multiple runs
+    
+    Parameters:
+        results (list[list[dict]]) - List of the Lists of Dictionaries for an experiments results
+    
+    Returns:
+        avg_results (list[dict]) - A List of Dictionary with the averaged results 
+    """
+    
+    avg_results = []
+    
+    # Cache the Keys and the Length of each file
+    keys = results[0][0].keys()
+    count = len(results[0])
+    
+    # Go through every row
+    for i in range(count):
+        avg_row = {}
+    
+        # Go through every column and Key
+        for j in range(len(results)):
+            for key in keys:
+                
+                # Check if it isn't an Number type, if not, assign the value
+                if not isinstance(results[0][0][key], (int, float)):
+                    avg_row[key] = results[0][0][key]
+                    print(avg_row)
+                    continue
+                
+                # Initialize the Key if needed and Sum the Results
+                if (not key in avg_row.keys()):
+                    avg_row[key] = 0
+                
+                avg_row[key] += results[j][i][key]
+        
+        # Average the results and add to the list
+        avg_row[key] /= count
+        avg_results.append(avg_row)
+    
+    return avg_results
+        
+
+  
 
 def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     """Example function that compares finding the top k Spotify artists
@@ -270,8 +315,8 @@ if __name__ == "__main__":
     #
 
     #dictionary_experiment_1(dataframe)
-    #populate_experiment_1(dataframe, "unsorted_table_map", 5)
-    #populate_experiment_1(dataframe, "sorted_table_map", 5)
+    populate_experiment_1(dataframe, "unsorted_table_map", 5)
+    populate_experiment_1(dataframe, "sorted_table_map", 5)
     #topk_experiment_1(dataframe, strategy)
 
     #
