@@ -20,6 +20,10 @@ from datastructures.map.sorted_table_map import SortedTableMap
 # priority queue imports
 from datastructures.priority_queue.unsorted_priority_queue import UnsortedPriorityQueue
 
+# Search Tree Imports
+from datastructures.search_tree.binary_search_tree import TreeMap
+from datastructures.search_tree.avl_tree import AVLTreeMap 
+
 # CONSTANTS
 DEFAULT_RANDOM_SEED = 20241123
 
@@ -35,11 +39,9 @@ def initialize_dictionary(strategy : str):
     elif strategy == "sorted_table_map":
         return SortedTableMap()
     elif strategy == "bst":
-        # TODO: binary search tree (naive)
-        raise NotImplementedError(f"Dictionary strategy '{strategy}' not implemented.")
+        return TreeMap()
     elif strategy == "avl_tree":
-        # TODO: AVL tree
-        raise NotImplementedError(f"Dictionary strategy '{strategy}' not implemented.")
+        return AVLTreeMap()
     elif strategy == "chain_hashmap":
         # TODO: Hashmap with chaining
         raise NotImplementedError(f"Dictionary strategy '{strategy}' not implemented.")
