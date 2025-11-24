@@ -261,30 +261,22 @@ if __name__ == "__main__":
     filename = "data/charts5000.csv" # small file for debugging
     # filename = "data/charts.csv" # full data set
     
-    with open(filename) as input_file:
-        # read in data
-        dataframe = pandas.read_csv(input_file)
+    dataframe = pandas.read_csv(filename, encoding="latin1")
 
+    #
+    # experiments
+    #
 
-        #
-        # experiments
-        #
+    dictionary_experiment_1(dataframe)
+    #topk_experiment_1(dataframe, strategy)
 
-        # dictionary_experiment_1(dataframe)
-        # topk_experiment_1(dataframe, strategy)
+    #
+    # find the top k 
+    #
 
+    # generate the dictionary
+    dictionary = initialize_dictionary("unsorted_table_map")
+    populate_dictionary(dataframe, dictionary)
 
-        #
-        # find the top k 
-        #
-
-        # generate the dictionary
-        dictionary = initialize_dictionary("unsorted_table_map")
-        populate_dictionary(dataframe, dictionary)
-
-        # find the top k
-        # find_top_k(dictionary, "bruteforce", k=20, print_output=True)
-
-
-   
-   
+    # find the top k
+    # find_top_k(dictionary, "bruteforce", k=20, print_output=True)
