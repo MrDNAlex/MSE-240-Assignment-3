@@ -331,7 +331,8 @@ def plot_single_strategy(paths : list[str]):
     Parameters:
         paths (list[str]) - The list of file paths for the Strategy data to plot
     """
-    
+
+    ns_to_ms = float(1)/float(1000000)
     common_path = os.path.dirname(paths[0])
     
     fig, axes = plt.subplots(4, 2, figsize=(20, 20))
@@ -345,8 +346,7 @@ def plot_single_strategy(paths : list[str]):
     
     colors.append(cmap(0.99))
     
-    ns_to_ms = float(1)/float(1000)
-    
+    # Plot all Data from the files generated 
     for i in range(len(paths)):
     
         dataframe = pandas.read_csv(paths[i])
@@ -399,6 +399,91 @@ def plot_single_strategy(paths : list[str]):
     plt.tight_layout()
     plt.savefig(f"{common_path}/fig.png")
 
+def plot_strategy_comparison(strategies: list[str], path_dataframe: pandas.DataFrame, plot_avg_only: bool, title_suffix: str):
+    """plot_strategy_comparison
+
+    Args:
+        strategies (list[str]): _description_
+        path_dataframe (pandas.DataFrame): _description_
+        plot_avg_only (bool): _description_
+    """
+    
+    ns_to_ms = float(1)/float(1000000)
+    fig, axes = plt.subplots(4, 2, figsize=(20, 20))
+    paths = []
+    labels = []
+    
+    for strat in strategies:
+        index = 0
+        for path in path_dataframe[strat]:
+            # Check if we only want to plot Average, if so check if the path contains "avg" inside it, skip if it doesn't include it
+            if (plot_avg_only and "avg" not in path):
+                continue
+            paths.append(path)
+            labels.append(f"{strat}-avg" if "avg" in path else f"{strat}-run-{index}")
+            index += 1
+    
+    # Get some pretty colours
+    cmap = plt.get_cmap('magma')
+    total = (len(paths))
+    colors = []
+    for i in range(len(paths)):
+        colors.append(cmap(i / total))
+    
+    # Plot all Data from the files generated 
+    for i in range(len(paths)):
+    
+        dataframe = pandas.read_csv(paths[i])
+        x_axis = dataframe['n']
+    
+        # Total Time
+        axes[0, 0].plot(x_axis, dataframe['total_time'], color=colors[i], label=labels[i])
+        axes[0, 0].set_xlabel("Number of Sampled Songs")
+        axes[0, 0].set_ylabel("Total Time to Populate (seconds)")
+        axes[0, 0].legend()
+        
+        # Lookup Time
+        axes[1, 0].plot(x_axis, dataframe['lookup_time_total_ns']*ns_to_ms, color=colors[i], label=labels[i])
+        axes[1, 0].set_xlabel("Number of Sampled Songs")
+        axes[1, 0].set_ylabel("Total Lookup Time to Populate (ms)")
+        axes[1, 0].legend()
+        
+        # Lookup Number
+        axes[1, 1].plot(x_axis, dataframe['lookup_n'], color=colors[i], label=labels[i])
+        axes[1, 1].set_xlabel("Number of Sampled Songs")
+        axes[1, 1].set_ylabel("Number of Lookups")
+        axes[1, 1].legend()
+        
+        # Add Time
+        axes[2, 0].plot(x_axis, dataframe['add_time_total_ns']*ns_to_ms, color=colors[i], label=labels[i])
+        axes[2, 0].set_xlabel("Number of Sampled Songs")
+        axes[2, 0].set_ylabel("Total Add Time to Populate (ms)")
+        axes[2, 0].legend()
+        
+        # Add Number
+        axes[2, 1].plot(x_axis, dataframe['add_n'], color=colors[i], label=labels[i])
+        axes[2, 1].set_xlabel("Number of Sampled Songs")
+        axes[2, 1].set_ylabel("Number of Adds")
+        axes[2, 1].legend()
+        
+        # Add Time
+        axes[3, 0].plot(x_axis, dataframe['lookup_time_avg_ns']*ns_to_ms, color=colors[i], label=labels[i])
+        axes[3, 0].set_xlabel("Number of Sampled Songs")
+        axes[3, 0].set_ylabel("Average Lookup Time to Populate (ms)")
+        axes[3, 0].legend()
+        
+        # Add Number
+        axes[3, 1].plot(x_axis, dataframe['add_time_avg_ns']*ns_to_ms, color=colors[i], label=labels[i])
+        axes[3, 1].set_xlabel("Number of Sampled Songs")
+        axes[3, 1].set_ylabel("Average Add Time to Populate (ms)")
+        axes[3, 1].legend()
+    
+    avg_only = "-avg-only" if plot_avg_only else ""
+
+    plt.suptitle(f"Comparison of Similar typed Dictionary Population ({title_suffix}) {avg_only.removeprefix("-")}")
+    plt.tight_layout()
+    plt.savefig(f"./results/comparison-{title_suffix.replace(" and ", "-")}{avg_only}.png")
+
 def run_experiement_1(dataframe: pandas.DataFrame, average: int, gen_data : bool):
     """run_experiement_1
 
@@ -414,7 +499,7 @@ def run_experiement_1(dataframe: pandas.DataFrame, average: int, gen_data : bool
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[f"{strat}-path"] = populate_experiment_1(dataframe, strat, average)
+            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average)
 
         path_dataframe.to_csv("./results/populate-experiment-1-paths.csv", index=False)
 
@@ -425,6 +510,17 @@ def run_experiement_1(dataframe: pandas.DataFrame, average: int, gen_data : bool
     
     for col in cols:
         plot_single_strategy(path_dataframe[col])
+        
+    plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP], path_dataframe, True, f"{UNSORTED_TABLE_MAP} and {SORTED_TABLE_MAP}")
+    plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP], path_dataframe, False, f"{UNSORTED_TABLE_MAP} and {SORTED_TABLE_MAP}")
+    
+    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe, True, f"{BINARY_SEARCH_TREE} and {AVL_TREE}")
+    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe, False, f"{BINARY_SEARCH_TREE} and {AVL_TREE}")
+    
+    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP], path_dataframe, True, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP}")
+    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP], path_dataframe, False, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP}")
+    
+    plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP], path_dataframe, True, "All")
     
 
 def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
@@ -473,10 +569,6 @@ if __name__ == "__main__":
     #
     # find the top k 
     #
-
-    # generate the dictionary
-    dictionary = initialize_dictionary("unsorted_table_map")
-    populate_dictionary(dataframe, dictionary)
 
     # find the top k
     # find_top_k(dictionary, "bruteforce", k=20, print_output=True)
