@@ -3,11 +3,10 @@
 # The date that the code was written
 # A description of what the program does
 
-
-
 # data processing imports
 import pandas
 import ast
+import matplotlib.pyplot as plt
 
 # experiment imports
 import time
@@ -262,7 +261,6 @@ def average_results(results: list[list[dict]]):
             # Check if it isn't an Number type, if not, assign the value
             if not isinstance(results[0][0][key], (int, float)):
                 avg_row[key] = results[0][0][key]
-                print(avg_row)
                 continue
             
             # Initialize the Key if needed and Sum the Results
@@ -326,22 +324,95 @@ def populate_experiment_1(dataframe : pandas.DataFrame, strategy: str, average: 
     return paths
 
 
-def run_experiement_1(dataframe: pandas.DataFrame, average: int):
+def plot_experiment_1(paths : list[str]):
     
-    #
-    # Experiment 1
-    #
+    common_path = os.path.dirname(paths[0])
     
-    strategies = [UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP]
+    fig, axes = plt.subplots(4, 2, figsize=(20, 16))
     
-    path_dataframe = pandas.DataFrame()
+    # Get some pretty colours
+    cmap = plt.get_cmap('magma')
+    total = 2*(len(paths) - 1)
+    colors = []
+    for i in range(len(paths)-1):
+        colors.append(cmap(i / total))
+    
+    colors.append(cmap(0.99))
+    
+    for i in range(len(paths)):
+    
+        dataframe = pandas.read_csv(paths[i])
+        x_axis = dataframe['n']
+        label = f"run-{i}" if i < len(paths)-1 else "avg"
+    
+        # Total Time
+        axes[0, 0].plot(x_axis, dataframe['total_time'], color=colors[i], label=label)
+        axes[0, 0].set_xlabel("Number of Sampled Songs")
+        axes[0, 0].set_ylabel("Total Time to Populate (seconds)")
+        axes[0, 0].legend()
+        
+        # Lookup Time
+        axes[1, 0].plot(x_axis, dataframe['lookup_time_total_ns']/1000, color=colors[i], label=label)
+        axes[1, 0].set_xlabel("Number of Sampled Songs")
+        axes[1, 0].set_ylabel("Total Lookup Time to Populate (ms)")
+        axes[1, 0].legend()
+        
+        # Lookup Number
+        axes[1, 1].plot(x_axis, dataframe['lookup_n'], color=colors[i], label=label)
+        axes[1, 1].set_xlabel("Number of Sampled Songs")
+        axes[1, 1].set_ylabel("Number of Lookups")
+        axes[1, 1].legend()
+        
+        # Add Time
+        axes[2, 0].plot(x_axis, dataframe['add_time_total_ns']/1000, color=colors[i], label=label)
+        axes[2, 0].set_xlabel("Number of Sampled Songs")
+        axes[2, 0].set_ylabel("Total Add Time to Populate (ms)")
+        axes[2, 0].legend()
+        
+        # Add Number
+        axes[2, 1].plot(x_axis, dataframe['add_n'], color=colors[i], label=label)
+        axes[2, 1].set_xlabel("Number of Sampled Songs")
+        axes[2, 1].set_ylabel("Number of Adds")
+        axes[2, 1].legend()
+        
+        # Add Time
+        axes[3, 0].plot(x_axis, dataframe['lookup_time_avg_ns']/1000, color=colors[i], label=label)
+        axes[3, 0].set_xlabel("Number of Sampled Songs")
+        axes[3, 0].set_ylabel("Average Lookup Time to Populate (ms)")
+        axes[3, 0].legend()
+        
+        # Add Number
+        axes[3, 1].plot(x_axis, dataframe['add_time_avg_ns']/1000, color=colors[i], label=label)
+        axes[3, 1].set_xlabel("Number of Sampled Songs")
+        axes[3, 1].set_ylabel("Average Add Time to Populate (ms)")
+        axes[3, 1].legend()
+    
+    plt.suptitle(f"Plotted Dictionary Population Statistics for Strategy ({common_path.removeprefix("results/populate-")})")
+    plt.savefig(f"{common_path}/fig.png")
+    
 
-    for strat in strategies:
-        path_dataframe[f"{strat}-path"] = populate_experiment_1(dataframe, strat, 5)
+def run_experiement_1(dataframe: pandas.DataFrame, average: int, gen_data : bool):
+    
+    if gen_data:
+        strategies = [UNSORTED_TABLE_MAP]
+        #strategies = [UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP]
+        
+        path_dataframe = pandas.DataFrame()
 
-    path_dataframe.to_csv("./results/populate-experiment-1-paths.csv")
+        for strat in strategies:
+            path_dataframe[f"{strat}-path"] = populate_experiment_1(dataframe, strat, average)
 
-    # Plot functions....
+        path_dataframe.to_csv("./results/populate-experiment-1-paths.csv", index=False)
+
+    # Plot functions
+    
+    # Load the Paths to the Files
+    path_dataframe = pandas.read_csv("./results/populate-experiment-1-paths.csv")
+    
+    cols = path_dataframe.columns
+    
+    for col in cols:
+        plot_experiment_1(path_dataframe[col])
     
 
 def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
@@ -379,12 +450,13 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     
 if __name__ == "__main__":
 
+    GEN_DATA = True
     filename = "data/charts5000.csv" # small file for debugging
     # filename = "data/charts.csv" # full data set
     
     dataframe = pandas.read_csv(filename, encoding="latin1")
 
-    
+    run_experiement_1(dataframe, 10, GEN_DATA)
 
     #
     # find the top k 
