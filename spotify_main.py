@@ -328,7 +328,7 @@ def plot_experiment_1(paths : list[str]):
     
     common_path = os.path.dirname(paths[0])
     
-    fig, axes = plt.subplots(4, 2, figsize=(20, 16))
+    fig, axes = plt.subplots(4, 2, figsize=(20, 20))
     
     # Get some pretty colours
     cmap = plt.get_cmap('magma')
@@ -343,7 +343,7 @@ def plot_experiment_1(paths : list[str]):
     
         dataframe = pandas.read_csv(paths[i])
         x_axis = dataframe['n']
-        label = f"run-{i}" if i < len(paths)-1 else "avg"
+        label = f"run-{i+1}" if i < len(paths)-1 else "avg"
     
         # Total Time
         axes[0, 0].plot(x_axis, dataframe['total_time'], color=colors[i], label=label)
@@ -388,14 +388,13 @@ def plot_experiment_1(paths : list[str]):
         axes[3, 1].legend()
     
     plt.suptitle(f"Plotted Dictionary Population Statistics for Strategy ({common_path.removeprefix("results/populate-")})")
+    plt.tight_layout()
     plt.savefig(f"{common_path}/fig.png")
-    
 
 def run_experiement_1(dataframe: pandas.DataFrame, average: int, gen_data : bool):
     
     if gen_data:
-        strategies = [UNSORTED_TABLE_MAP]
-        #strategies = [UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP]
+        strategies = [UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP]
         
         path_dataframe = pandas.DataFrame()
 
@@ -450,7 +449,7 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     
 if __name__ == "__main__":
 
-    GEN_DATA = True
+    GEN_DATA = False
     filename = "data/charts5000.csv" # small file for debugging
     # filename = "data/charts.csv" # full data set
     
