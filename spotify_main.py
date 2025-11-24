@@ -29,6 +29,13 @@ from datastructures.search_tree.avl_tree import AVLTreeMap
 # CONSTANTS
 DEFAULT_RANDOM_SEED = 20241123
 
+UNSORTED_TABLE_MAP = "unsorted_table_map"
+SORTED_TABLE_MAP = "sorted_table_map"
+BINARY_SEARCH_TREE = "bst"
+AVL_TREE = "avl_tree"
+CHAIN_HASHMAP = "chain_hashmap"
+PROBE_HASHMAP = "probe_hashmap"
+BUILT_IN_DICT = "builtin_dict"
 
 ###############
 # CORE LOGIC  #
@@ -36,19 +43,19 @@ DEFAULT_RANDOM_SEED = 20241123
 
 def initialize_dictionary(strategy : str):
     """Initializes an empty dictionary/map object"""
-    if strategy == "unsorted_table_map":
+    if strategy == UNSORTED_TABLE_MAP:
         return UnsortedTableMap()
-    elif strategy == "sorted_table_map":
+    elif strategy == SORTED_TABLE_MAP:
         return SortedTableMap()
-    elif strategy == "bst":
+    elif strategy == BINARY_SEARCH_TREE:
         return TreeMap()
-    elif strategy == "avl_tree":
+    elif strategy == AVL_TREE:
         return AVLTreeMap()
-    elif strategy == "chain_hashmap":
+    elif strategy == CHAIN_HASHMAP:
         return ChainHashMap()
-    elif strategy == "probe_hashmap":
+    elif strategy == PROBE_HASHMAP:
         return ProbeHashMap()
-    elif strategy == "builtin_dict":
+    elif strategy == BUILT_IN_DICT:
         # TODO: Python's built-in dictionary
         raise NotImplementedError(f"Dictionary strategy '{strategy}' not implemented.")
     
@@ -282,7 +289,6 @@ def populate_experiment_1(dataframe : pandas.DataFrame, strategy: str, average: 
         average (int) - Number of runs to average the result over
         num_data_points (int) - The Number of Data points to collect for a single run
         
-
     """
     
     # Initialize initial info
@@ -313,7 +319,8 @@ def populate_experiment_1(dataframe : pandas.DataFrame, strategy: str, average: 
     # Save the Averaged Data
     avg_results = average_results(total_results)
     save_results_to_csv(avg_results, f"populate-avg", f"populate-{strategy}")
-        
+
+
 
 def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     """Example function that compares finding the top k Spotify artists
@@ -355,14 +362,7 @@ if __name__ == "__main__":
     
     dataframe = pandas.read_csv(filename, encoding="latin1")
 
-    #
-    # experiments
-    #
-
-    #dictionary_experiment_1(dataframe)
-    populate_experiment_1(dataframe, "unsorted_table_map", 5)
-    populate_experiment_1(dataframe, "sorted_table_map", 5)
-    #topk_experiment_1(dataframe, strategy)
+    
 
     #
     # find the top k 
