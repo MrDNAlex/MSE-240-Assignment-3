@@ -179,15 +179,18 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
 
 
 
-def save_results_to_csv(results : list[dict], prefix : str):
+def save_results_to_csv(results : list[dict], prefix : str, dir: str):
     """ save_results
         saves the results of an experiment to ./results/
 
         results: a list a dictionaries representing each row in the results
         prefix: a string for the file prefix
     """
-    if not os.path.exists("./results"):
-        os.mkdir("./results")
+    if not os.path.exists(f"./results/"):
+        os.mkdir(f"./results/")
+    
+    if not os.path.exists(f"./results/{dir}/"):
+        os.mkdir(f"./results/{dir}/")
     topk_results_df = pandas.DataFrame(results)
     topk_results_df.to_csv(f"results/{prefix.strip()}-{time.strftime('%Y-%m-%d-%H-%M-%S')}.csv", index=False)
 
@@ -218,7 +221,7 @@ def dictionary_experiment_1(dataframe, print_output=True):
                 print(f"\tPopulating the dictionary took {result_populating['total_time']} seconds.")
                 print(f"\t{result_populating['lookup_n']} lookups took an average of {result_populating['lookup_time_avg_ns']}ns")
                 print(f"\t{result_populating['add_n']} adds took an average of {result_populating['add_time_avg_ns']}ns")
-    save_results_to_csv(results, "dictionary")
+    save_results_to_csv(results, "dictionary", "experiment1")
 
 
 def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
@@ -248,7 +251,7 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
                 time_stats = find_top_k(dictionary, strategy, k=k, print_output=False)
                 results_topk.append(time_stats)
     # save output into a file
-    save_results_to_csv(results_topk, prefix="topk")
+    save_results_to_csv(results_topk, "topk", "topk_experiment1")
 
 
 
