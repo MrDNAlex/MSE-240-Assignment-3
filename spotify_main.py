@@ -198,10 +198,14 @@ def save_results_to_csv(results : list[dict], prefix : str, dir: str):
     
     if not os.path.exists(f"./results/{dir}/"):
         os.mkdir(f"./results/{dir}/")
+        
+    path = f"results/{dir}/{prefix.strip()}-{time.strftime('%Y-%m-%d-%H-%M-%S')}.csv"
+    
     topk_results_df = pandas.DataFrame(results)
-    topk_results_df.to_csv(f"results/{dir}/{prefix.strip()}-{time.strftime('%Y-%m-%d-%H-%M-%S')}.csv", index=False)
-
-
+    topk_results_df.to_csv(path, index=False)
+    
+    return path
+    
 def dictionary_experiment_1(dataframe, print_output=True):
     """Example function that compares dictionary/map data structures
         dataframe: a pandas dataframe containing the full data set
@@ -288,11 +292,11 @@ def populate_experiment_1(dataframe : pandas.DataFrame, strategy: str, average: 
         strategy (str) - Name of the strategy/dictionary type to use
         average (int) - Number of runs to average the result over
         num_data_points (int) - The Number of Data points to collect for a single run
-        
     """
     
     # Initialize initial info
     total_results = []
+    paths = []
     num_of_steps = len(dataframe) // num_data_points
     
     for avg in range(average):
@@ -313,14 +317,32 @@ def populate_experiment_1(dataframe : pandas.DataFrame, strategy: str, average: 
             results.append(pop_results)
         
         # Save the runs data and append to total results
-        save_results_to_csv(results, f"populate-run{avg}", f"populate-{strategy}")
+        paths.append(save_results_to_csv(results, f"populate-run{avg}", f"populate-{strategy}"))
         total_results.append(results)
     
     # Save the Averaged Data
     avg_results = average_results(total_results)
-    save_results_to_csv(avg_results, f"populate-avg", f"populate-{strategy}")
+    paths.append(save_results_to_csv(avg_results, f"populate-avg", f"populate-{strategy}"))
+    return paths
 
 
+def run_experiement_1(dataframe: pandas.DataFrame, average: int):
+    
+    #
+    # Experiment 1
+    #
+    
+    strategies = [UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP]
+    
+    path_dataframe = pandas.DataFrame()
+
+    for strat in strategies:
+        path_dataframe[f"{strat}-path"] = populate_experiment_1(dataframe, strat, 5)
+
+    path_dataframe.to_csv("./results/populate-experiment-1-paths.csv")
+
+    # Plot functions....
+    
 
 def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     """Example function that compares finding the top k Spotify artists
