@@ -192,7 +192,7 @@ def save_results_to_csv(results : list[dict], prefix : str, dir: str):
     if not os.path.exists(f"./results/{dir}/"):
         os.mkdir(f"./results/{dir}/")
     topk_results_df = pandas.DataFrame(results)
-    topk_results_df.to_csv(f"results/{prefix.strip()}-{time.strftime('%Y-%m-%d-%H-%M-%S')}.csv", index=False)
+    topk_results_df.to_csv(f"results/{dir}/{prefix.strip()}-{time.strftime('%Y-%m-%d-%H-%M-%S')}.csv", index=False)
 
 
 def dictionary_experiment_1(dataframe, print_output=True):
@@ -223,6 +223,7 @@ def dictionary_experiment_1(dataframe, print_output=True):
                 print(f"\t{result_populating['add_n']} adds took an average of {result_populating['add_time_avg_ns']}ns")
     save_results_to_csv(results, "dictionary", "experiment1")
 
+   
 
 def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     """Example function that compares finding the top k Spotify artists
@@ -253,8 +254,6 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     # save output into a file
     save_results_to_csv(results_topk, "topk", "topk_experiment1")
 
-
-
 ##################
 # MAIN FUNCTION  #
 ##################
@@ -270,7 +269,9 @@ if __name__ == "__main__":
     # experiments
     #
 
-    dictionary_experiment_1(dataframe)
+    #dictionary_experiment_1(dataframe)
+    #populate_experiment_1(dataframe, "unsorted_table_map", 5)
+    #populate_experiment_1(dataframe, "sorted_table_map", 5)
     #topk_experiment_1(dataframe, strategy)
 
     #
