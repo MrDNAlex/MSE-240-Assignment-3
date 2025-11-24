@@ -270,7 +270,50 @@ def average_results(results: list[list[dict]]):
     return avg_results
         
 
+def populate_experiment_1(dataframe : pandas.DataFrame, strategy: str, average: int, num_data_points: int = 100):
+    """populate_experiment_1
 
+    Runs multiple experiments of populating a dictionary data type and saves it's data over numerous data points. Averages the results and saves it into a CSV File. 
+    Designed to be generic so that it can be run with multiple different settings in series 
+
+    Parameters:
+        dataframe (pandas.DataFrame) - The dataframe with the top charts data
+        strategy (str) - Name of the strategy/dictionary type to use
+        average (int) - Number of runs to average the result over
+        num_data_points (int) - The Number of Data points to collect for a single run
+        
+
+    """
+    
+    # Initialize initial info
+    total_results = []
+    num_of_steps = len(dataframe) // num_data_points
+    
+    for avg in range(average):
+        results = []
+        
+        # Loop through all the data point indexes
+        for n in range(num_of_steps, len(dataframe) + 1, num_of_steps):
+            
+            # Sample the Data 
+            sampled_data = dataframe.sample(n=n, random_state=DEFAULT_RANDOM_SEED+avg*n)
+            
+            # Initialize, populate and append data
+            dictionary = initialize_dictionary(strategy)
+            pop_results = populate_dictionary(sampled_data, dictionary)
+            pop_results['n'] = n
+            pop_results['strategy'] = strategy
+            
+            results.append(pop_results)
+        
+        # Save the runs data and append to total results
+        save_results_to_csv(results, f"populate-run{avg}", f"populate-{strategy}")
+        total_results.append(results)
+    
+    # Save the Averaged Data
+    avg_results = average_results(total_results)
+    save_results_to_csv(avg_results, f"populate-avg", f"populate-{strategy}")
+        
 
 def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     """Example function that compares finding the top k Spotify artists
