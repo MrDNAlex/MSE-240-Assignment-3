@@ -20,7 +20,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 from .map_base import MapBase
-from collections import MutableMapping
+from collections.abc import MutableMapping
 from random import randrange         # used to pick MAD parameters
 
 class HashMapBase(MapBase):
