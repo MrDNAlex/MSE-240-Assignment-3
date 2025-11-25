@@ -516,6 +516,21 @@ def compute_correct_dataset_experiment_2(dataframe: pandas.DataFrame):
                 
     reduced_charts.to_csv("./data/final_charts.csv")
 
+def generate_larger_datasets_experiment_3():
+    """generate_larger_datasets_experiment_3
+    
+    Computes larger random datasets to evaluate further trends
+    """
+    ns = [10000, 20000, 30000, 40000, 50000, 100000, 200000, 300000, 400000, 500000]
+    
+    filename = "data/charts.csv"
+    dataframe = pandas.read_csv(filename, encoding="latin1")
+    
+    for n in ns:
+        newDataSet = dataframe.sample(n=n, random_state=DEFAULT_RANDOM_SEED)
+        
+        newDataSet.to_csv(f"./data/charts{n}.csv")
+    
 def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     """Example function that compares finding the top k Spotify artists
         dataframe: a pandas dataframe containing the full data set
@@ -557,7 +572,8 @@ if __name__ == "__main__":
     
     dataframe = pandas.read_csv(filename, encoding="latin1")
     
-    compute_correct_dataset_experiment_2(dataframe)
+    #compute_correct_dataset_experiment_2(dataframe)
+    generate_larger_datasets_experiment_3()
 
     #run_experiement_1(dataframe, 10, GEN_DATA)
 
