@@ -413,7 +413,6 @@ def plot_strategy_comparison(strategies: list[str], path_dataframe: pandas.DataF
 
     Plots different types of Strategies to use for Comparison
 
-
     Args:
         strategies (list[str]): The Strategies that should be compared and plotted
         path_dataframe (pandas.DataFrame): The data frame containing the path to all the files to plot
@@ -450,14 +449,60 @@ def plot_strategy_comparison(strategies: list[str], path_dataframe: pandas.DataF
     plt.savefig(f"./results/comparison-{title_suffix.replace(" and ", "-")}.png")
     plt.close()
 
-def run_experiement_1(dataframe: pandas.DataFrame, average: int, gen_data : bool):
+def run_experiement_1(gen_data : bool):
     """run_experiement_1
+
+    Generates the Dictionary Population Data and Plots it for the charts5000.csv set with an everaging of 10
 
     Paremeters:
         dataframe (pandas.DataFrame): Pandas Dataframe with the Top Charts Data
         average (int): Number of Runs to Average over
         gen_data (bool): Boolean determining whether data should be generated
     """
+    
+    filename = "data/charts5000.csv" # small file for debugging
+    dataframe = pandas.read_csv(filename, encoding="latin1")
+    
+    average = 10
+    
+    strategies = [UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT]
+    
+    # Generate the Data if necessary
+    if gen_data:
+        path_dataframe = pandas.DataFrame()
+
+        for strat in strategies:
+            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, 100)
+
+        path_dataframe.to_csv("./results/populate-experiment-1-paths.csv", index=False)
+
+    # Plot Data
+    path_dataframe = pandas.read_csv("./results/populate-experiment-1-paths.csv")
+    
+    # Plot every Strategy
+    for col in path_dataframe.columns:
+        plot_single_strategy(path_dataframe[col])
+        
+    plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP], path_dataframe, f"{UNSORTED_TABLE_MAP} and {SORTED_TABLE_MAP}")
+    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}")
+    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}")
+    
+    # Plot Full Comparison
+    plot_strategy_comparison(strategies, path_dataframe, "All")
+
+def run_experiement_2(gen_data : bool):
+    """run_experiement_2
+
+    Generates the Dictionary Population Data and Plots it for the charts5000.csv set with an everaging of 10
+
+    Paremeters:
+        gen_data (bool): Boolean determining whether data should be generated
+    """
+    
+    filename = "data/charts20000.csv" # small file for debugging
+    dataframe = pandas.read_csv(filename, encoding="latin1")
+    
+    average = 5
     
     strategies = [UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT]
     
@@ -568,14 +613,16 @@ if __name__ == "__main__":
 
     GEN_DATA = True
     #filename = "data/charts5000.csv" # small file for debugging
-    filename = "data/charts.csv" # full data set
+    #filename = "data/charts.csv" # full data set
+    filename = "data/charts20000.csv" # expanded data set
     
     dataframe = pandas.read_csv(filename, encoding="latin1")
     
     #compute_correct_dataset_experiment_2(dataframe)
-    generate_larger_datasets_experiment_3()
+    #generate_larger_datasets_experiment_3()
 
-    #run_experiement_1(dataframe, 10, GEN_DATA)
+    run_experiement_1(GEN_DATA)
+    run_experiement_2(GEN_DATA)
 
     #
     # find the top k 
