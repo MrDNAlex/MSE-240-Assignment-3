@@ -55,8 +55,7 @@ def initialize_dictionary(strategy : str):
     elif strategy == PROBE_HASHMAP:
         return ProbeHashMap()
     elif strategy == BUILT_IN_DICT:
-        # TODO: Python's built-in dictionary
-        raise NotImplementedError(f"Dictionary strategy '{strategy}' not implemented.")
+        return {}
     
     # unexpected value
     raise ValueError(f"Unrecognized dictionary strategy '{strategy}'.")
@@ -472,10 +471,10 @@ def run_experiement_1(dataframe: pandas.DataFrame, average: int, gen_data : bool
         gen_data (bool): Boolean determining whether data should be generated
     """
     
+    strategies = [UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT]
+    
     # Generate the Data if necessary
     if gen_data:
-        strategies = [UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP]
-        
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
@@ -486,18 +485,16 @@ def run_experiement_1(dataframe: pandas.DataFrame, average: int, gen_data : bool
     # Plot Data
     path_dataframe = pandas.read_csv("./results/populate-experiment-1-paths.csv")
     
-    cols = path_dataframe.columns
-    
     # Plot every Strategy
-    for col in cols:
+    for col in path_dataframe.columns:
         plot_single_strategy(path_dataframe[col])
         
-    plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP], path_dataframe, True, f"{UNSORTED_TABLE_MAP} and {SORTED_TABLE_MAP}")
-    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe, True, f"{BINARY_SEARCH_TREE} and {AVL_TREE}")
-    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP], path_dataframe, True, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP}")
+    plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP], path_dataframe, f"{UNSORTED_TABLE_MAP} and {SORTED_TABLE_MAP}")
+    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}")
+    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP}")
     
     # Plot Full Comparison
-    plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP], path_dataframe, True, "All")
+    plot_strategy_comparison(strategies, path_dataframe, "All")
     
 
 def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
