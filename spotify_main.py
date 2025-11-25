@@ -513,10 +513,10 @@ def run_experiement_2(gen_data : bool):
         for strat in strategies:
             path_dataframe[strat] = populate_experiment_1(dataframe, strat, average)
 
-        path_dataframe.to_csv("./results/populate-experiment-1-paths.csv", index=False)
+        path_dataframe.to_csv("./results/populate-experiment-2-paths.csv", index=False)
 
     # Plot Data
-    path_dataframe = pandas.read_csv("./results/populate-experiment-1-paths.csv")
+    path_dataframe = pandas.read_csv("./results/populate-experiment-2-paths.csv")
     
     # Plot every Strategy
     for col in path_dataframe.columns:
