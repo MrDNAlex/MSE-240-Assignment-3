@@ -334,7 +334,7 @@ def plot_subplots(paths : list[str], colors: list, labels: list[str]):
     """
     
     ns_to_ms = float(1)/float(1000000)
-    fig, axes = plt.subplots(4, 2, figsize=(20, 20))
+    fig, axes = plt.subplots(3, 2, figsize=(20, 20))
     
     # Plot all Data from the files generated 
     for i in range(len(paths)):
@@ -354,17 +354,11 @@ def plot_subplots(paths : list[str], colors: list, labels: list[str]):
         axes[1, 0].set_ylabel("Total Lookup Time to Populate (ms)")
         axes[1, 0].legend()
         
-        # Lookup Number
-        axes[2, 0].plot(x_axis, dataframe['lookup_n'], color=colors[i], label=labels[i])
-        axes[2, 0].set_xlabel("Number of Sampled Songs")
-        axes[2, 0].set_ylabel("Number of Lookups")
-        axes[2, 0].legend()
-        
         # Average Lookup Time
-        axes[3, 0].plot(x_axis, dataframe['lookup_time_avg_ns']*ns_to_ms, color=colors[i], label=labels[i])
-        axes[3, 0].set_xlabel("Number of Sampled Songs")
-        axes[3, 0].set_ylabel("Average Lookup Time to Populate (ms)")
-        axes[3, 0].legend()
+        axes[2, 0].plot(x_axis, dataframe['lookup_time_avg_ns']*ns_to_ms, color=colors[i], label=labels[i])
+        axes[2, 0].set_xlabel("Number of Sampled Songs")
+        axes[2, 0].set_ylabel("Average Lookup Time to Populate (ms)")
+        axes[2, 0].legend()
         
         # Add Time
         axes[1, 1].plot(x_axis, dataframe['add_time_total_ns']*ns_to_ms, color=colors[i], label=labels[i])
@@ -372,17 +366,11 @@ def plot_subplots(paths : list[str], colors: list, labels: list[str]):
         axes[1, 1].set_ylabel("Total Add Time to Populate (ms)")
         axes[1, 1].legend()
         
-        # Add Number
-        axes[2, 1].plot(x_axis, dataframe['add_n'], color=colors[i], label=labels[i])
-        axes[2, 1].set_xlabel("Number of Sampled Songs")
-        axes[2, 1].set_ylabel("Number of Adds")
-        axes[2, 1].legend()
-        
         # Average Add Time
-        axes[3, 1].plot(x_axis, dataframe['add_time_avg_ns']*ns_to_ms, color=colors[i], label=labels[i])
-        axes[3, 1].set_xlabel("Number of Sampled Songs")
-        axes[3, 1].set_ylabel("Average Add Time to Populate (ms)")
-        axes[3, 1].legend()
+        axes[2, 1].plot(x_axis, dataframe['add_time_avg_ns']*ns_to_ms, color=colors[i], label=labels[i])
+        axes[2, 1].set_xlabel("Number of Sampled Songs")
+        axes[2, 1].set_ylabel("Average Add Time to Populate (ms)")
+        axes[2, 1].legend()
     
 
 def plot_single_strategy(paths : list[str]):
@@ -491,7 +479,7 @@ def run_experiement_1(dataframe: pandas.DataFrame, average: int, gen_data : bool
         
     plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP], path_dataframe, f"{UNSORTED_TABLE_MAP} and {SORTED_TABLE_MAP}")
     plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}")
-    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP}")
+    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}")
     
     # Plot Full Comparison
     plot_strategy_comparison(strategies, path_dataframe, "All")
@@ -532,7 +520,7 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     
 if __name__ == "__main__":
 
-    GEN_DATA = True
+    GEN_DATA = False
     filename = "data/charts5000.csv" # small file for debugging
     # filename = "data/charts.csv" # full data set
     
