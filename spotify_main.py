@@ -483,7 +483,38 @@ def run_experiement_1(dataframe: pandas.DataFrame, average: int, gen_data : bool
     
     # Plot Full Comparison
     plot_strategy_comparison(strategies, path_dataframe, "All")
+
+def compute_correct_dataset_experiment_2(dataframe: pandas.DataFrame):
+    """compute_correct_dataset_experiment_2
     
+    A function for computing the final correct data set with the sum of streams by an artist, this can be used to verify if the Top K solution is correct
+    
+    Parameters:
+        dataframe (pandas.DataFrame) - Full Dateset DataFrame with all the top charts from Spotify
+    """
+    
+    reduced_charts = pandas.DataFrame(columns=dataframe.columns)
+    
+    for i in range(len(dataframe)):
+        
+        if i % 10000 == 0:
+            print(f"{float(i)/float(len(dataframe))*100}% Complete")
+        
+        song_name = dataframe.loc[i, "name"]
+        song_streams = dataframe.loc[i, "streams"]
+        
+        mask = reduced_charts["name"] == song_name
+        
+        if not mask.any():
+            reduced_charts.loc[len(reduced_charts)] = dataframe.loc[i]
+        else:
+            index = reduced_charts[mask].index[0]
+            current_streams = reduced_charts.loc[index, "streams"]
+            
+            if song_streams > current_streams:
+                reduced_charts.loc[index, "streams"] += song_streams
+                
+    reduced_charts.to_csv("./data/final_charts.csv")
 
 def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     """Example function that compares finding the top k Spotify artists
@@ -520,13 +551,15 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     
 if __name__ == "__main__":
 
-    GEN_DATA = False
-    filename = "data/charts5000.csv" # small file for debugging
-    # filename = "data/charts.csv" # full data set
+    GEN_DATA = True
+    #filename = "data/charts5000.csv" # small file for debugging
+    filename = "data/charts.csv" # full data set
     
     dataframe = pandas.read_csv(filename, encoding="latin1")
+    
+    compute_correct_dataset_experiment_2(dataframe)
 
-    run_experiement_1(dataframe, 10, GEN_DATA)
+    #run_experiement_1(dataframe, 10, GEN_DATA)
 
     #
     # find the top k 
