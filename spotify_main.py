@@ -26,7 +26,7 @@ from datastructures.search_tree.binary_search_tree import TreeMap
 from datastructures.search_tree.avl_tree import AVLTreeMap 
 
 # CONSTANTS
-DEFAULT_RANDOM_SEED = 20241123
+DEFAULT_RANDOM_SEED = 20251128
 
 UNSORTED_TABLE_MAP = "unsorted_table_map"
 SORTED_TABLE_MAP = "sorted_table_map"
@@ -535,7 +535,7 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     
 if __name__ == "__main__":
 
-    GEN_DATA = False
+    GEN_DATA = True
     filename = "data/charts5000.csv" # small file for debugging
     # filename = "data/charts.csv" # full data set
     
