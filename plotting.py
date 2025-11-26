@@ -51,7 +51,38 @@ def plot_subplots(paths : list[str], colors: list, labels: list[str]):
         axes[2, 1].set_xlabel("Number of Sampled Songs")
         axes[2, 1].set_ylabel("Average Add Time to Populate (ms)")
         axes[2, 1].legend()
+
+def plot_subplots_topk(paths : list[str], colors: list, labels: list[str]):
+    """plot_subplots_topk
     
+    Common function for plotting all subplots of topk experiments
+
+    Args:
+        paths (list[str]): list of file paths of Data to plot
+        colors (list): List of colors for each of the plotted files
+        labels (list[str]): List of labels for each of the plotted files
+    """
+    
+    ns_to_ms = float(1)/float(1000000)
+    fig, axes = plt.subplots(2, 1, figsize=(16, 20))
+    
+    # Plot all Data from the files generated 
+    for i in range(len(paths)):
+    
+        dataframe = pandas.read_csv(paths[i])
+        x_axis = dataframe['k']
+    
+        # Total Time
+        axes[0].plot(x_axis, dataframe['total_time_s'], color=colors[i], label=labels[i])
+        axes[0].set_xlabel("Number of Sampled Songs")
+        axes[0].set_ylabel("Total Time to Populate (seconds)")
+        axes[0].legend()
+        
+        # Operational Time
+        axes[1].plot(x_axis, dataframe['operation_time_total_ns']*ns_to_ms, color=colors[i], label=labels[i])
+        axes[1].set_xlabel("Number of Sampled Songs")
+        axes[1].set_ylabel("Total Lookup Time to Populate (ms)")
+        axes[1].legend()
 
 def plot_single_strategy(paths : list[str]):
     """plot_single_strategy
@@ -122,6 +153,47 @@ def plot_strategy_comparison(strategies: list[str], path_dataframe: pandas.DataF
     
     # Plot the Data
     plot_subplots(paths, colors, labels)
+    
+    # Add Titles and Save Plots
+    plt.suptitle(f"Comparison of the Averages of Similar typed Dictionary Population ({title_suffix})")
+    plt.tight_layout()
+    plt.savefig(f"./results/comparison-{title_suffix.replace(" and ", "-")}.png")
+    plt.close()
+    
+def plot_strategy_comparison_topk(strategies: list[str], path_dataframe: pandas.DataFrame, title_suffix: str):
+    """plot_strategy_comparison
+
+    Plots different types of Strategies to use for Comparison
+
+    Args:
+        strategies (list[str]): The Strategies that should be compared and plotted
+        path_dataframe (pandas.DataFrame): The data frame containing the path to all the files to plot
+        title_suffix (str): Additional suffix to add to the 
+    """
+    
+    paths = []
+    labels = []
+    
+    # Create the Paths and Labels Lists
+    for strat in strategies:
+        index = 0
+        for path in path_dataframe[strat]:
+            # check if the path contains "avg" inside it, skip if it doesn't include it
+            if ("avg" not in path):
+                continue
+            paths.append(path)
+            labels.append(f"{strat}-avg" if "avg" in path else f"{strat}-run-{index}")
+            index += 1
+    
+    # Get some pretty colours
+    cmap = plt.get_cmap('magma')
+    total = (len(paths))
+    colors = []
+    for i in range(len(paths)):
+        colors.append(cmap(i / total))
+    
+    # Plot the Data
+    plot_subplots_topk(paths, colors, labels)
     
     # Add Titles and Save Plots
     plt.suptitle(f"Comparison of the Averages of Similar typed Dictionary Population ({title_suffix})")

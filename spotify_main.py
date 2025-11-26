@@ -55,10 +55,15 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
                     top_artist = artist
                     top_streams = streams
                     
+            opp_start_time = time.process_time_ns()
             top_k[top_artist] = top_streams
+            opp_end_time = time.process_time_ns()
+            
+            time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
             
     elif strategy == UNSORTED_PRIORITY_QUEUE:
         pq = UnsortedPriorityQueue()
+        
         # use pq.add() to populate pq
         
         # use pq.remove_min() and pq.min() to find the top k
@@ -154,7 +159,7 @@ def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_
             results = []
             
             # Sample the Data 
-            sampled_data = dataframe.sample(n=n, random_state=DEFAULT_RANDOM_SEED+avg*n)
+            sampled_data = dataframe.sample(n=n, random_state=DEFAULT_RANDOM_SEED+avg*n).reset_index(drop=True)
             
             dictionary = initialize_dictionary(dictionary_strategy)
             populate_dictionary_streams(sampled_data, dictionary)
@@ -177,23 +182,23 @@ def run_topk_experiment_1(gen_data):
     filename = "data/charts5000.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
     average = 10
-    
+
     #strategies = [BRUTE_FORCE, UNSORTED_PRIORITY_QUEUE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
-    
+
     strategies = [BRUTE_FORCE]
-    
+
     if gen_data:
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, 100, average)
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, 5, average)
 
         path_dataframe.to_csv("./results/populate-experiment-1-paths.csv", index=False)
-        
+
     # Plot Data
     path_dataframe = pandas.read_csv("./results/populate-experiment-1-paths.csv")
-    
-    plot_strategy_comparison(strategies, path_dataframe, "All")
+
+    plot_strategy_comparison_topk(strategies, path_dataframe, "All")
     
 
 ##################
