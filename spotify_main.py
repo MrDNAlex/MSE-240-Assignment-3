@@ -31,8 +31,10 @@ from datastructures.priority_queue.heap_priority_queue import HeapPriorityQueue
 from datastructures.priority_queue.adaptable_heap_priority_queue import AdaptableHeapPriorityQueue
 
 # Optimization Imports
-from datastructures.optimizations.binary_search_tree_op1 import TreeMapOp1
-from datastructures.optimizations.avl_tree_op1 import AVLTreeMapOp1 
+from datastructures.search_tree.binary_search_tree_op1 import TreeMapOp1
+from datastructures.search_tree.avl_tree_op1 import AVLTreeMapOp1 
+from datastructures.search_tree.avl_tree_op2 import AVLTreeMapOp2
+
 
 # CONSTANTS
 DEFAULT_RANDOM_SEED = 20251128
@@ -50,6 +52,7 @@ ADAPTABLE_PRIORITY_QUEUE = 'adaptable_priority_queue'
 
 BINARY_SEARCH_TREE_OP1 = "bst_op1"
 AVL_TREE_OP1 = "avl_tree_op1"
+AVL_TREE_OP2 = "avl_tree_op2"
 
 ###############
 # CORE LOGIC  #
@@ -73,6 +76,8 @@ def initialize_dictionary(strategy : str):
         return {}
     elif strategy == AVL_TREE_OP1:
         return AVLTreeMapOp1()
+    elif strategy == AVL_TREE_OP2:
+        return AVLTreeMapOp2()
     elif strategy == BINARY_SEARCH_TREE_OP1:
         return TreeMapOp1()
     
@@ -592,12 +597,12 @@ def run_optimization_experiment_1(gen_data : bool):
     A function for benchmarking different optimizations of the Binary Search Tree Methods
     """
     
-    filename = "data/charts20000.csv" # small file for debugging
+    filename = "data/charts5000.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
     
     average = 5
     
-    strategies = [BINARY_SEARCH_TREE, AVL_TREE, BINARY_SEARCH_TREE_OP1, AVL_TREE_OP1]
+    strategies = [BINARY_SEARCH_TREE, AVL_TREE, BINARY_SEARCH_TREE_OP1, AVL_TREE_OP1, AVL_TREE_OP2]
     
     # Generate the Data if necessary
     if gen_data:
