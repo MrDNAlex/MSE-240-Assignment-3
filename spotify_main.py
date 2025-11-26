@@ -178,7 +178,7 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     # save output into a file
     save_results_to_csv(results_topk, "topk", "topk_experiment1")
 
-def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_data_points, average):
+def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_data_points, average, experiment_name: str):
     
     paths = []
     num_of_steps = len(dataframe) // num_data_points
@@ -208,11 +208,11 @@ def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_
                 
                 results.append(top_k_stats)
             
-            paths.append(save_results_to_csv(results, f"topk-run{avg}", f"topk-{topk_strategy}-{n}"))
+            paths.append(save_results_to_csv(results, f"topk-run{avg}", f"topk-{topk_strategy}-{n}", experiment_name))
             total_results.append(results)
             
         avg_results = average_results(total_results)
-        paths.append(save_results_to_csv(avg_results, "topk-avg", f"topk-{topk_strategy}-{n}"))
+        paths.append(save_results_to_csv(avg_results, "topk-avg", f"topk-{topk_strategy}-{n}", experiment_name))
     
     return paths   
 
@@ -221,27 +221,29 @@ def run_topk_experiment_1(gen_data):
     dataframe = pandas.read_csv(filename, encoding="latin1")
     average = 5
     num_of_points = 2
-
+    expirement_name = "TopKExperiment1"
+    
     strategies = [BRUTE_FORCE, UNSORTED_PRIORITY_QUEUE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
 
     if gen_data:
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average)
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name)
 
-        path_dataframe.to_csv("./results/topk-experiment-1-paths.csv", index=False)
+        path_dataframe.to_csv(f"./results/{expirement_name}/topk-experiment-1-paths.csv", index=False)
 
     # Plot Data
-    path_dataframe = pandas.read_csv("./results/topk-experiment-1-paths.csv")
+    path_dataframe = pandas.read_csv(f"./results/{expirement_name}/topk-experiment-1-paths.csv")
 
-    plot_strategy_comparison_topk(strategies, path_dataframe, "All1")
+    plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
     
 def run_topk_experiment_2(gen_data):
     filename = "data/charts20000.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
     average = 5
     num_of_points = 2
+    expirement_name = "TopKExperiment2"
 
     strategies = [BRUTE_FORCE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
 
@@ -249,14 +251,14 @@ def run_topk_experiment_2(gen_data):
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average)
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name)
 
-        path_dataframe.to_csv("./results/topk-experiment-2-paths.csv", index=False)
+        path_dataframe.to_csv(f"./results/{expirement_name}/topk-experiment-2-paths.csv", index=False)
 
     # Plot Data
-    path_dataframe = pandas.read_csv("./results/topk-experiment-2-paths.csv")
+    path_dataframe = pandas.read_csv(f"./results/{expirement_name}/topk-experiment-2-paths.csv")
 
-    plot_strategy_comparison_topk(strategies, path_dataframe, "All2")
+    plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
     
 ##################
 # MAIN FUNCTION  #
@@ -274,10 +276,10 @@ if __name__ == "__main__":
     #compute_correct_dataset_experiment_2(dataframe)
     #generate_larger_datasets_experiment_3()
 
-    #run_experiment_1(GEN_DATA)
-    #run_experiment_2(GEN_DATA)
+    run_experiment_1(GEN_DATA)
+    run_experiment_2(GEN_DATA)
     #run_experiment_3(GEN_DATA)
-    run_experiment_4(GEN_DATA)
+    #run_experiment_4(GEN_DATA)
     
     #run_optimization_experiment_1(GEN_DATA)
     

@@ -119,7 +119,7 @@ def plot_single_strategy(paths : list[str]):
     plt.savefig(f"{common_path}/fig.png")
     plt.close()
 
-def plot_strategy_comparison(strategies: list[str], path_dataframe: pandas.DataFrame, title_suffix: str):
+def plot_strategy_comparison(strategies: list[str], path_dataframe: pandas.DataFrame, title_suffix: str, experiment_name: str):
     """plot_strategy_comparison
 
     Plots different types of Strategies to use for Comparison
@@ -127,7 +127,8 @@ def plot_strategy_comparison(strategies: list[str], path_dataframe: pandas.DataF
     Args:
         strategies (list[str]): The Strategies that should be compared and plotted
         path_dataframe (pandas.DataFrame): The data frame containing the path to all the files to plot
-        title_suffix (str): Additional suffix to add to the 
+        title_suffix (str): Additional suffix to add to the Title
+        experiment_name (str): Name of the Experiment
     """
     
     paths = []
@@ -155,12 +156,12 @@ def plot_strategy_comparison(strategies: list[str], path_dataframe: pandas.DataF
     plot_subplots(paths, colors, labels)
     
     # Add Titles and Save Plots
-    plt.suptitle(f"Comparison of the Averages of Similar typed Dictionary Population ({title_suffix})")
+    plt.suptitle(f"Comparison of the Averages of Similar typed Dictionary Population ({title_suffix}) ({experiment_name})")
     plt.tight_layout()
-    plt.savefig(f"./results/comparison-{title_suffix.replace(" and ", "-")}.png")
+    plt.savefig(f"./results/{experiment_name}/comparison-{title_suffix.replace(" and ", "-")}.png")
     plt.close()
     
-def plot_strategy_comparison_topk(strategies: list[str], path_dataframe: pandas.DataFrame, title_suffix: str):
+def plot_strategy_comparison_topk(strategies: list[str], path_dataframe: pandas.DataFrame, title_suffix: str, experiment_name: str):
     """plot_strategy_comparison
 
     Plots different types of Strategies to use for Comparison
@@ -168,7 +169,8 @@ def plot_strategy_comparison_topk(strategies: list[str], path_dataframe: pandas.
     Args:
         strategies (list[str]): The Strategies that should be compared and plotted
         path_dataframe (pandas.DataFrame): The data frame containing the path to all the files to plot
-        title_suffix (str): Additional suffix to add to the 
+        title_suffix (str): Additional suffix to add to the Title
+        experiment_name (str): Name of the Experiment
     """
     
     paths = []
@@ -197,7 +199,7 @@ def plot_strategy_comparison_topk(strategies: list[str], path_dataframe: pandas.
     plot_subplots_topk(paths, colors, labels)
     
     # Add Titles and Save Plots
-    plt.suptitle(f"Comparison of the Averages of Similar typed Dictionary Population ({title_suffix})")
+    plt.suptitle(f"Comparison of the Averages of Similar typed Dictionary Population ({title_suffix}) ({experiment_name})")
     plt.tight_layout()
-    plt.savefig(f"./results/comparison-{title_suffix.replace(" and ", "-")}.png")
+    plt.savefig(f"./results/{experiment_name}/comparison-{title_suffix.replace(" and ", "-")}.png")
     plt.close()

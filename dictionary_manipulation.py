@@ -125,20 +125,24 @@ def populate_dictionary_streams(dataframe, dictionary) -> dict:
             else:
                 dictionary[artist] = dataframe["streams"][i]
                 
-def save_results_to_csv(results : list[dict], prefix : str, dir: str):
+def save_results_to_csv(results : list[dict], prefix : str, dir: str, experiment_name: str):
     """ save_results
         saves the results of an experiment to ./results/
 
         results: a list a dictionaries representing each row in the results
         prefix: a string for the file prefix
     """
+    
     if not os.path.exists(f"./results/"):
         os.mkdir(f"./results/")
-    
-    if not os.path.exists(f"./results/{dir}/"):
-        os.mkdir(f"./results/{dir}/")
         
-    path = f"results/{dir}/{prefix.strip()}-{time.strftime('%Y-%m-%d-%H-%M-%S')}.csv"
+    if not os.path.exists(f"./results/{experiment_name}"):
+        os.mkdir(f"./results/{experiment_name}")
+    
+    if not os.path.exists(f"./results/{experiment_name}/{dir}/"):
+        os.mkdir(f"./results/{experiment_name}/{dir}/")
+        
+    path = f"results/{experiment_name}/{dir}/{prefix.strip()}-{time.strftime('%Y-%m-%d-%H-%M-%S')}.csv"
     
     topk_results_df = pandas.DataFrame(results)
     topk_results_df.to_csv(path, index=False)

@@ -2,7 +2,7 @@ from plotting import *
 from constants import *
 from dictionary_manipulation import *
 
-def populate_experiment_1(dataframe : pandas.DataFrame, strategy: str, average: int, num_data_points: int = 100):
+def populate_experiment_1(dataframe : pandas.DataFrame, strategy: str, average: int, experiment_name: str, num_data_points: int = 100):
     """populate_experiment_1
 
     Runs multiple experiments of populating a dictionary data type and saves it's data over numerous data points. Averages the results and saves it into a CSV File. 
@@ -38,12 +38,12 @@ def populate_experiment_1(dataframe : pandas.DataFrame, strategy: str, average: 
             results.append(pop_results)
         
         # Save the runs data and append to total results
-        paths.append(save_results_to_csv(results, f"populate-run{avg}", f"populate-{strategy}"))
+        paths.append(save_results_to_csv(results, f"populate-run{avg}", f"populate-{strategy}", experiment_name))
         total_results.append(results)
     
     # Save the Averaged Data
     avg_results = average_results(total_results)
-    paths.append(save_results_to_csv(avg_results, f"populate-avg", f"populate-{strategy}"))
+    paths.append(save_results_to_csv(avg_results, f"populate-avg", f"populate-{strategy}", experiment_name))
     return paths
 
 def run_experiment_1(gen_data : bool):
@@ -61,7 +61,7 @@ def run_experiment_1(gen_data : bool):
     dataframe = pandas.read_csv(filename, encoding="latin1")
     
     average = 10
-    
+    experiment_name = "Experiment1"
     strategies = [UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT]
     
     # Generate the Data if necessary
@@ -69,23 +69,23 @@ def run_experiment_1(gen_data : bool):
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, 100)
+            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, experiment_name, 100)
 
-        path_dataframe.to_csv("./results/populate-experiment-1-paths.csv", index=False)
+        path_dataframe.to_csv(f"./results/{experiment_name}/populate-experiment-1-paths.csv", index=False)
 
     # Plot Data
-    path_dataframe = pandas.read_csv("./results/populate-experiment-1-paths.csv")
+    path_dataframe = pandas.read_csv(f"./results/{experiment_name}/populate-experiment-1-paths.csv")
     
     # Plot every Strategy
     for col in path_dataframe.columns:
         plot_single_strategy(path_dataframe[col])
         
-    plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP], path_dataframe, f"{UNSORTED_TABLE_MAP} and {SORTED_TABLE_MAP}")
-    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}")
-    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}")
+    plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP], path_dataframe, f"{UNSORTED_TABLE_MAP} and {SORTED_TABLE_MAP}", experiment_name)
+    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}", experiment_name)
+    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}", experiment_name)
     
     # Plot Full Comparison
-    plot_strategy_comparison(strategies, path_dataframe, "All")
+    plot_strategy_comparison(strategies, path_dataframe, "All", experiment_name)
 
 def run_experiment_2(gen_data : bool):
     """run_experiement_2
@@ -100,7 +100,7 @@ def run_experiment_2(gen_data : bool):
     dataframe = pandas.read_csv(filename, encoding="latin1")
     
     average = 5
-    
+    experiment_name = "Experiment2"
     strategies = [UNSORTED_TABLE_MAP, SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT]
     
     # Generate the Data if necessary
@@ -108,23 +108,23 @@ def run_experiment_2(gen_data : bool):
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, 100)
+            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, experiment_name, 100)
 
-        path_dataframe.to_csv("./results/populate-experiment-2-paths.csv", index=False)
+        path_dataframe.to_csv(f"./results/{experiment_name}/populate-experiment-2-paths.csv", index=False)
 
     # Plot Data
-    path_dataframe = pandas.read_csv("./results/populate-experiment-2-paths.csv")
+    path_dataframe = pandas.read_csv(f"./results/{experiment_name}/populate-experiment-2-paths.csv")
     
     # Plot every Strategy
     for col in path_dataframe.columns:
         plot_single_strategy(path_dataframe[col])
         
-    plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP], path_dataframe, f"{UNSORTED_TABLE_MAP} and {SORTED_TABLE_MAP}")
-    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}")
-    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}")
+    plot_strategy_comparison([UNSORTED_TABLE_MAP, SORTED_TABLE_MAP], path_dataframe, f"{UNSORTED_TABLE_MAP} and {SORTED_TABLE_MAP}", experiment_name)
+    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}", experiment_name)
+    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}", experiment_name)
     
     # Plot Full Comparison
-    plot_strategy_comparison(strategies, path_dataframe, "All")
+    plot_strategy_comparison(strategies, path_dataframe, "All", experiment_name)
     
 def run_experiment_3(gen_data : bool):
     """run_experiement_3
@@ -139,7 +139,7 @@ def run_experiment_3(gen_data : bool):
     dataframe = pandas.read_csv(filename, encoding="latin1")
     
     average = 5
-    
+    experiment_name = "Experiment3"
     strategies = [SORTED_TABLE_MAP, BINARY_SEARCH_TREE, AVL_TREE, CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT]
     
     # Generate the Data if necessary
@@ -147,22 +147,22 @@ def run_experiment_3(gen_data : bool):
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, 100)
+            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, experiment_name, 100)
 
-        path_dataframe.to_csv("./results/populate-experiment-3-paths.csv", index=False)
+        path_dataframe.to_csv(f"./results/{experiment_name}/populate-experiment-3-paths.csv", index=False)
 
     # Plot Data
-    path_dataframe = pandas.read_csv("./results/populate-experiment-3-paths.csv")
+    path_dataframe = pandas.read_csv(f"./results/{experiment_name}/populate-experiment-3-paths.csv")
     
     # Plot every Strategy
     for col in path_dataframe.columns:
         plot_single_strategy(path_dataframe[col])
     
-    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}")
-    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}")
+    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}", experiment_name)
+    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}", experiment_name)
     
     # Plot Full Comparison
-    plot_strategy_comparison(strategies, path_dataframe, "All")
+    plot_strategy_comparison(strategies, path_dataframe, "All", experiment_name)
 
 def run_experiment_4(gen_data : bool):
     """run_experiement_4
@@ -177,7 +177,7 @@ def run_experiment_4(gen_data : bool):
     dataframe = pandas.read_csv(filename, encoding="latin1")
     
     average = 1
-    
+    experiment_name = "Experiment4"
     strategies = [SORTED_TABLE_MAP, CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT]
     
     # Generate the Data if necessary
@@ -185,22 +185,22 @@ def run_experiment_4(gen_data : bool):
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, 20)
+            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, experiment_name, 20)
 
-        path_dataframe.to_csv("./results/populate-experiment-4-paths.csv", index=False)
+        path_dataframe.to_csv(f"./results/{experiment_name}/populate-experiment-4-paths.csv", index=False)
 
     # Plot Data
-    path_dataframe = pandas.read_csv("./results/populate-experiment-4-paths.csv")
+    path_dataframe = pandas.read_csv(f"./results/{experiment_name}/populate-experiment-4-paths.csv")
     
     # Plot every Strategy
     for col in path_dataframe.columns:
         plot_single_strategy(path_dataframe[col])
     
-    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}")
-    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}")
+    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}", experiment_name)
+    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}", experiment_name)
     
     # Plot Full Comparison
-    plot_strategy_comparison(strategies, path_dataframe, "All")
+    plot_strategy_comparison(strategies, path_dataframe, "All", experiment_name)
 
 def run_optimization_experiment_1(gen_data : bool):
     """run_optimization_experiment_1
@@ -212,7 +212,7 @@ def run_optimization_experiment_1(gen_data : bool):
     dataframe = pandas.read_csv(filename, encoding="latin1")
     
     average = 5
-    
+    experiment_name = "OptimizationExperiment1"
     strategies = [BUILT_IN_DICT, BINARY_SEARCH_TREE, AVL_TREE, BINARY_SEARCH_TREE_OP1, AVL_TREE_OP1, AVL_TREE_OP2]
     
     # Generate the Data if necessary
@@ -220,12 +220,12 @@ def run_optimization_experiment_1(gen_data : bool):
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, 100)
+            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, experiment_name, 100)
 
-        path_dataframe.to_csv("./results/optimization-experiment-4-paths.csv", index=False)
+        path_dataframe.to_csv(f"./results/{experiment_name}/optimization-experiment-4-paths.csv", index=False)
 
     # Plot Data
-    path_dataframe = pandas.read_csv("./results/optimization-experiment-4-paths.csv")
+    path_dataframe = pandas.read_csv(f"./results/{experiment_name}/optimization-experiment-4-paths.csv")
     
     # Plot Full Comparison
-    plot_strategy_comparison(strategies, path_dataframe, "All")
+    plot_strategy_comparison(strategies, path_dataframe, "All", experiment_name)
