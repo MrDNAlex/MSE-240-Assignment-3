@@ -277,11 +277,12 @@ if __name__ == "__main__":
     #run_experiment_1(GEN_DATA)
     #run_experiment_2(GEN_DATA)
     #run_experiment_3(GEN_DATA)
+    run_experiment_4(GEN_DATA)
     
     #run_optimization_experiment_1(GEN_DATA)
     
-    run_topk_experiment_1(GEN_DATA)
-    run_topk_experiment_2(GEN_DATA)
+    #run_topk_experiment_1(GEN_DATA)
+    #run_topk_experiment_2(GEN_DATA)
 
     #
     # find the top k 

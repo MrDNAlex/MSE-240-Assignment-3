@@ -164,6 +164,44 @@ def run_experiment_3(gen_data : bool):
     # Plot Full Comparison
     plot_strategy_comparison(strategies, path_dataframe, "All")
 
+def run_experiment_4(gen_data : bool):
+    """run_experiement_4
+
+    Generates the Dictionary Population Data and Plots for the fastest Datastructures for the charts.csv (Full Dataset) set with an averaging of 2
+
+    Paremeters:
+        gen_data (bool): Boolean determining whether data should be generated
+    """
+    
+    filename = "data/charts.csv" # small file for debugging
+    dataframe = pandas.read_csv(filename, encoding="latin1")
+    
+    average = 1
+    
+    strategies = [SORTED_TABLE_MAP, CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT]
+    
+    # Generate the Data if necessary
+    if gen_data:
+        path_dataframe = pandas.DataFrame()
+
+        for strat in strategies:
+            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, 20)
+
+        path_dataframe.to_csv("./results/populate-experiment-4-paths.csv", index=False)
+
+    # Plot Data
+    path_dataframe = pandas.read_csv("./results/populate-experiment-4-paths.csv")
+    
+    # Plot every Strategy
+    for col in path_dataframe.columns:
+        plot_single_strategy(path_dataframe[col])
+    
+    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}")
+    plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}")
+    
+    # Plot Full Comparison
+    plot_strategy_comparison(strategies, path_dataframe, "All")
+
 def run_optimization_experiment_1(gen_data : bool):
     """run_optimization_experiment_1
     
