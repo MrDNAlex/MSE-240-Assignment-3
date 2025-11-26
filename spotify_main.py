@@ -604,7 +604,7 @@ def run_optimization_experiment_1(gen_data : bool):
     filename = "data/charts5000.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
     
-    average = 5
+    average = 2
     
     strategies = [BINARY_SEARCH_TREE, AVL_TREE, BINARY_SEARCH_TREE_OP1, AVL_TREE_OP1, AVL_TREE_OP2]
     
