@@ -67,17 +67,17 @@ class AVLTreeMapOp2(TreeMap):
   def _rebalance(self, p):
     while p is not None:
       old_height = p._node._height                          # trivially 0 if new node
-      if self.rebalance_count > 100:
-        self.rebalance_count = 0
-        if not self._isbalanced(p):                           # imbalance detected!
+      if not self._isbalanced(p):                           # imbalance detected!
+        if self.rebalance_count > 5:
+          self.rebalance_count = 0
           # perform trinode restructuring, setting p to resulting root,
           # and recompute new local heights after the restructuring
           p = self._restructure(self._tall_grandchild(p))
           self._recompute_height(self.left(p))                
           self._recompute_height(self.right(p))   
-      else:
-        self.rebalance_count += 1
-                               
+        else:
+          self.rebalance_count += 1
+                           
       self._recompute_height(p)                             # adjust for recent changes
       if p._node._height == old_height:                     # has height changed?
         p = None                                            # no further changes needed
