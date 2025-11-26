@@ -146,6 +146,17 @@ def populate_dictionary(dataframe, dictionary) -> dict:
     time_stats['add_time_avg_ns'] = time_stats['add_time_total_ns']/time_stats['add_n']
     return time_stats
 
+def populate_dictionary_streams(dataframe, dictionary) -> dict:
+    
+    for i in range(len(dataframe["artists"])):
+        artist_list = ast.literal_eval(dataframe["artists"][i])
+        for artist in artist_list:
+            artist_in_dictionary = (artist in dictionary)
+            
+            if artist_in_dictionary:
+                dictionary[artist] += dataframe["streams"][i]
+            else:
+                dictionary[artist] = dataframe["streams"][i]
 
 def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
     """ find_top_k
@@ -169,18 +180,21 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
     # start timer for overall time
     start_time_s = time.process_time()
     if strategy == BRUTE_FORCE:
-        for i in range(k):
-            # find the kth max
-            #TODO: Implement
-            raise NotImplementedError(f"Printing not implemented.")
         
-            if print_output:
-                raise NotImplementedError(f"Printing not implemented.")
-                # TODO implement something like this:
-                # print(f"{artist_name} has {play_amout} plays.")
+        # Initialize a new Dictionary to Store the top Artists
+        top_k = initialize_dictionary(BUILT_IN_DICT)
+        
+        for i in range(k):
+            top_artist = ""
+            top_streams = 0
+            for artist in dictionary.keys():
+                streams = dictionary[artist]
+                if streams > top_streams:
+                    top_artist = artist
+                    top_streams = streams
+                    
+            top_k[top_artist] = top_streams
             
-            # do something like this to update timing information:
-            # time_stats['operation_time_avg_ns'] = time_stats['operation_time_total_ns']/time_stats['n']
     elif strategy == UNSORTED_PRIORITY_QUEUE:
         pq = UnsortedPriorityQueue()
         # use pq.add() to populate pq
@@ -700,6 +714,15 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     # save output into a file
     save_results_to_csv(results_topk, "topk", "topk_experiment1")
 
+def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_data_points, average):
+    dictionary = initialize_dictionary(dictionary_strategy)
+    populate_dictionary_streams(dataframe, dictionary)
+    
+    top_k_stats = find_top_k(dictionary, BRUTE_FORCE, 20)
+
+
+
+
 ##################
 # MAIN FUNCTION  #
 ##################
@@ -707,9 +730,9 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
 if __name__ == "__main__":
 
     GEN_DATA = True
-    #filename = "data/charts5000.csv" # small file for debugging
+    filename = "data/charts5000.csv" # small file for debugging
     #filename = "data/charts.csv" # full data set
-    filename = "data/charts20000.csv" # expanded data set
+    #filename = "data/charts20000.csv" # expanded data set
     
     dataframe = pandas.read_csv(filename, encoding="latin1")
     
@@ -720,7 +743,7 @@ if __name__ == "__main__":
     #run_experiment_2(GEN_DATA)
     #run_experiment_3(GEN_DATA)
     
-    run_optimization_experiment_1(GEN_DATA)
+    #run_optimization_experiment_1(GEN_DATA)
 
     #
     # find the top k 
