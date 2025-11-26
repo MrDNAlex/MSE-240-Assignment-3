@@ -22,7 +22,36 @@ from datastructures.priority_queue.priority_queue_base import PriorityQueueBase
 # CORE LOGIC  #
 ###############
 
-def run_priority_queue(pq: PriorityQueueBase, dictionary, time_stats: dict, k: int):
+def create_topk_validation_set(dictionary, k):
+    
+    top_k = initialize_dictionary(BUILT_IN_DICT)
+    
+    # Use Brute Force Since it is Fast enough and has Guaranteed Answer
+    for _ in range(k):
+        top_artist = ""
+        top_streams = -1
+        for artist in dictionary.keys():
+            streams = dictionary[artist]
+            if streams >= top_streams:
+                top_artist = artist
+                top_streams = streams
+                
+        top_k[top_artist] = top_streams
+        del dictionary[top_artist]
+        
+    return top_k
+
+def is_valid_topk(valid_top_k: dict, priority_queue: dict):
+    
+    pq_topk = initialize_dictionary(BUILT_IN_DICT)
+    
+    for _ in range(len(priority_queue)):
+        streams, artist = priority_queue.remove_min()
+        pq_topk[artist] = streams
+    
+    return valid_top_k == pq_topk
+    
+def run_priority_queue(pq, dictionary, time_stats: dict, k: int):
     
     # Loop through all Artists
     for artist in dictionary.keys():
@@ -36,7 +65,7 @@ def run_priority_queue(pq: PriorityQueueBase, dictionary, time_stats: dict, k: i
         else:
             min_pair = pq.min()
             
-            if streams > min_pair[0]:
+            if streams >= min_pair[0]:
                 pq.remove_min()
                 pq.add(streams, artist)
             
@@ -44,7 +73,7 @@ def run_priority_queue(pq: PriorityQueueBase, dictionary, time_stats: dict, k: i
         
         time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
 
-def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
+def find_top_k(dictionary, strategy, valid_top_k: dict, k=20) -> dict:
     """ find_top_k
         Finds the top k Spotify artists from a populated dictionary/map object
 
@@ -68,6 +97,9 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
     
     if strategy == BRUTE_FORCE:
         
+        # Assume that Brute Force is always a Valid Set
+        time_stats["valid_top_k"] = True
+        
         # Initialize a new Dictionary to Store the top Artists
         top_k = initialize_dictionary(BUILT_IN_DICT)
         
@@ -77,7 +109,7 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
             top_streams = -1
             for artist in dictionary.keys():
                 streams = dictionary[artist]
-                if streams > top_streams:
+                if streams >= top_streams:
                     top_artist = artist
                     top_streams = streams
                     
@@ -89,24 +121,28 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
             
     elif strategy == UNSORTED_PRIORITY_QUEUE:
         pq = UnsortedPriorityQueue()
-        
         run_priority_queue(pq, dictionary, time_stats, k)
+        
+        time_stats["valid_top_k"] = is_valid_topk(valid_top_k, pq)
          
     elif strategy == SORTED_PRIORITY_QUEUE:
         pq = SortedPriorityQueue()
-        
         run_priority_queue(pq, dictionary, time_stats, k)
+        
+        time_stats["valid_top_k"] = is_valid_topk(valid_top_k, pq)
             
     elif strategy == HEAP_PRIORITY_QUEUE:
         pq = HeapPriorityQueue()
-        
         run_priority_queue(pq, dictionary, time_stats, k)
+        
+        time_stats["valid_top_k"] = is_valid_topk(valid_top_k, pq)
             
     elif strategy == ADAPTABLE_PRIORITY_QUEUE:
         pq = AdaptableHeapPriorityQueue()
-        
         run_priority_queue(pq, dictionary, time_stats, k)
-    
+        
+        time_stats["valid_top_k"] = is_valid_topk(valid_top_k, pq)
+
     else:
         raise ValueError(f"Unrecognized top k strategy '{strategy}'.")
     
@@ -114,6 +150,9 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
     
     # calculate total time
     time_stats['total_time_s'] = end_time_s - start_time_s
+    
+    if not time_stats["valid_top_k"]:
+        print(f"Invalid TopK Detected! {strategy} {k}")
     
     return time_stats
 
@@ -173,8 +212,8 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
                 #run experiment
                 if print_output:
                     print(f"Top-k strategy '{strategy}'\t(n={n} k={k})")
-                time_stats = find_top_k(dictionary, strategy, k=k, print_output=False)
-                results_topk.append(time_stats)
+                #time_stats = find_top_k(dictionary, strategy, k=k, print_output=False)
+                #results_topk.append(time_stats)
     # save output into a file
     save_results_to_csv(results_topk, "topk", "topk_experiment1")
 
@@ -198,13 +237,15 @@ def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_
             populate_dictionary_streams(sampled_data, dictionary)
             
             for k in range(5, 101):
-                top_k_stats = find_top_k(dictionary, topk_strategy, k)
+                valid_top_k = create_topk_validation_set(dictionary.copy(), k)
+                
+                top_k_stats = find_top_k(dictionary.copy(), topk_strategy, valid_top_k, k)
                 top_k_stats["dict_strategy"] = dictionary_strategy
                 
                 # Reinitialize each run for the Brute Force Algorithm due to how it works
-                if topk_strategy == BRUTE_FORCE:
-                    dictionary = initialize_dictionary(dictionary_strategy)
-                    populate_dictionary_streams(sampled_data, dictionary)
+                #if topk_strategy == BRUTE_FORCE:
+                #    dictionary = initialize_dictionary(dictionary_strategy)
+                #    populate_dictionary_streams(sampled_data, dictionary)
                 
                 results.append(top_k_stats)
             
@@ -224,7 +265,6 @@ def run_topk_experiment_1(gen_data):
     expirement_name = "TopKExperiment1"
     
     strategies = [BRUTE_FORCE, UNSORTED_PRIORITY_QUEUE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
-
     if gen_data:
         path_dataframe = pandas.DataFrame()
 
@@ -276,14 +316,14 @@ if __name__ == "__main__":
     #compute_correct_dataset_experiment_2(dataframe)
     #generate_larger_datasets_experiment_3()
 
-    run_experiment_1(GEN_DATA)
-    run_experiment_2(GEN_DATA)
+    #run_experiment_1(GEN_DATA)
+    #run_experiment_2(GEN_DATA)
     #run_experiment_3(GEN_DATA)
     #run_experiment_4(GEN_DATA)
     
     #run_optimization_experiment_1(GEN_DATA)
     
-    #run_topk_experiment_1(GEN_DATA)
+    run_topk_experiment_1(GEN_DATA)
     #run_topk_experiment_2(GEN_DATA)
 
     #
