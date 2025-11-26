@@ -23,6 +23,8 @@ from datastructures.priority_queue.priority_queue_base import PriorityQueueBase
 ###############
 
 def run_priority_queue(pq: PriorityQueueBase, dictionary, time_stats: dict, k: int):
+    
+    # Loop through all Artists
     for artist in dictionary.keys():
         # Cache the Streams
         streams = dictionary[artist]
@@ -195,7 +197,7 @@ def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_
             dictionary = initialize_dictionary(dictionary_strategy)
             populate_dictionary_streams(sampled_data, dictionary)
             
-            for k in range(5, 101, 5):
+            for k in range(5, 101):
                 top_k_stats = find_top_k(dictionary, topk_strategy, k)
                 top_k_stats["dict_strategy"] = dictionary_strategy
                 
@@ -213,13 +215,33 @@ def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_
         paths.append(save_results_to_csv(avg_results, "topk-avg", f"topk-{topk_strategy}-{n}"))
     
     return paths   
-            
+
 def run_topk_experiment_1(gen_data):
     filename = "data/charts5000.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
-    average = 10
+    average = 5
+    num_of_points = 2
 
-    #strategies = [BRUTE_FORCE, UNSORTED_PRIORITY_QUEUE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
+    strategies = [BRUTE_FORCE, UNSORTED_PRIORITY_QUEUE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
+
+    if gen_data:
+        path_dataframe = pandas.DataFrame()
+
+        for strat in strategies:
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average)
+
+        path_dataframe.to_csv("./results/topk-experiment-1-paths.csv", index=False)
+
+    # Plot Data
+    path_dataframe = pandas.read_csv("./results/topk-experiment-1-paths.csv")
+
+    plot_strategy_comparison_topk(strategies, path_dataframe, "All1")
+    
+def run_topk_experiment_2(gen_data):
+    filename = "data/charts20000.csv" # small file for debugging
+    dataframe = pandas.read_csv(filename, encoding="latin1")
+    average = 5
+    num_of_points = 2
 
     strategies = [BRUTE_FORCE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
 
@@ -227,16 +249,15 @@ def run_topk_experiment_1(gen_data):
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, 5, average)
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average)
 
-        path_dataframe.to_csv("./results/populate-experiment-1-paths.csv", index=False)
+        path_dataframe.to_csv("./results/topk-experiment-2-paths.csv", index=False)
 
     # Plot Data
-    path_dataframe = pandas.read_csv("./results/populate-experiment-1-paths.csv")
+    path_dataframe = pandas.read_csv("./results/topk-experiment-2-paths.csv")
 
-    plot_strategy_comparison_topk(strategies, path_dataframe, "All")
+    plot_strategy_comparison_topk(strategies, path_dataframe, "All2")
     
-
 ##################
 # MAIN FUNCTION  #
 ##################
@@ -260,6 +281,7 @@ if __name__ == "__main__":
     #run_optimization_experiment_1(GEN_DATA)
     
     run_topk_experiment_1(GEN_DATA)
+    run_topk_experiment_2(GEN_DATA)
 
     #
     # find the top k 
