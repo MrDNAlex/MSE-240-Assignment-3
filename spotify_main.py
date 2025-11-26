@@ -493,7 +493,7 @@ def run_experiement_1(gen_data : bool):
 def run_experiement_2(gen_data : bool):
     """run_experiement_2
 
-    Generates the Dictionary Population Data and Plots it for the charts5000.csv set with an everaging of 10
+    Generates the Dictionary Population Data and Plots it for the charts20000.csv set with an averaging of 5
 
     Paremeters:
         gen_data (bool): Boolean determining whether data should be generated
@@ -530,9 +530,9 @@ def run_experiement_2(gen_data : bool):
     plot_strategy_comparison(strategies, path_dataframe, "All")
     
 def run_experiement_3(gen_data : bool):
-    """run_experiement_2
+    """run_experiement_3
 
-    Generates the Dictionary Population Data and Plots it for the charts5000.csv set with an everaging of 10
+    Generates the Dictionary Population Data and Plots it for the charts50000.csv set with an averaging of 5
 
     Paremeters:
         gen_data (bool): Boolean determining whether data should be generated
