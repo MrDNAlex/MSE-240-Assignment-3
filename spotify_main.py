@@ -41,12 +41,14 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
     
     # start timer for overall time
     start_time_s = time.process_time()
+    
     if strategy == BRUTE_FORCE:
         
         # Initialize a new Dictionary to Store the top Artists
         top_k = initialize_dictionary(BUILT_IN_DICT)
         
         for i in range(k):
+            opp_start_time = time.process_time_ns()
             top_artist = ""
             top_streams = 0
             for artist in dictionary.keys():
@@ -55,7 +57,7 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
                     top_artist = artist
                     top_streams = streams
                     
-            opp_start_time = time.process_time_ns()
+            
             top_k[top_artist] = top_streams
             opp_end_time = time.process_time_ns()
             
@@ -64,16 +66,46 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
     elif strategy == UNSORTED_PRIORITY_QUEUE:
         pq = UnsortedPriorityQueue()
         
-        # use pq.add() to populate pq
+        for artist in dictionary.keys():
+            # Cache the Streams
+            streams = dictionary[artist]
+            
+            opp_start_time = time.process_time_ns()
+            
+            if len(pq) < k:
+                pq.add(streams, artist)
+            else:
+                min_pair = pq.min()
+                
+                if streams > min_pair[0]:
+                    pq.remove_min()
+                    pq.add(streams, artist)
+                
+            opp_end_time = time.process_time_ns()
+            
+            time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
+         
+    elif strategy == SORTED_PRIORITY_QUEUE:
+        pq = SortedPriorityQueue()
         
-        # use pq.remove_min() and pq.min() to find the top k
-        
-        if print_output:
-                raise NotImplementedError(f"Printing not implemented.")
-                # TODO implement something like this:
-                # print(f"{artist_name} has {play_amout} plays.")
-        # do something like this to update timing information:
-        # time_stats['operation_time_avg_ns'] = time_stats['operation_time_total_ns']/time_stats['n']
+        for artist in dictionary.keys():
+            # Cache the Streams
+            streams = dictionary[artist]
+            
+            opp_start_time = time.process_time_ns()
+            
+            if len(pq) < k:
+                pq.add(streams, artist)
+            else:
+                min_pair = pq.min()
+                
+                if streams > min_pair[0]:
+                    pq.remove_min()
+                    pq.add(streams, artist)
+                
+            opp_end_time = time.process_time_ns()
+            
+            time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
     else:
         raise ValueError(f"Unrecognized top k strategy '{strategy}'.")
     
@@ -185,7 +217,7 @@ def run_topk_experiment_1(gen_data):
 
     #strategies = [BRUTE_FORCE, UNSORTED_PRIORITY_QUEUE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
 
-    strategies = [BRUTE_FORCE]
+    strategies = [BRUTE_FORCE, UNSORTED_PRIORITY_QUEUE, SORTED_PRIORITY_QUEUE]
 
     if gen_data:
         path_dataframe = pandas.DataFrame()
