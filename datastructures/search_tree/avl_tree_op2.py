@@ -81,7 +81,7 @@ class AVLTreeMapOp2(TreeMap):
 
   #---------------------------- override balancing hooks ----------------------------
   def _rebalance_insert(self, p):
-    if self.rebalance_count > np.log2(self.num_children()):
+    if self.rebalance_count > np.log2(self._size):
       self._rebalance(p)
       self.rebalance_count = 0
     else:

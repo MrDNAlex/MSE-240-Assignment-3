@@ -46,13 +46,17 @@ AVL_TREE = "avl_tree"
 CHAIN_HASHMAP = "chain_hashmap"
 PROBE_HASHMAP = "probe_hashmap"
 BUILT_IN_DICT = "builtin_dict"
-SORTED_PRIORITY_QUEUE = 'sorted_priority_queue'
-HEAP_PRIORITY_QUEUE = 'heap_priority_queue'
-ADAPTABLE_PRIORITY_QUEUE = 'adaptable_priority_queue'
+
 
 BINARY_SEARCH_TREE_OP1 = "bst_op1"
 AVL_TREE_OP1 = "avl_tree_op1"
 AVL_TREE_OP2 = "avl_tree_op2"
+
+BRUTE_FORCE = "brute_force"
+UNSORTED_PRIORITY_QUEUE = "unsorted_priority_queue"
+SORTED_PRIORITY_QUEUE = 'sorted_priority_queue'
+HEAP_PRIORITY_QUEUE = 'heap_priority_queue'
+ADAPTABLE_PRIORITY_QUEUE = 'adaptable_priority_queue'
 
 ###############
 # CORE LOGIC  #
@@ -164,7 +168,7 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
     
     # start timer for overall time
     start_time_s = time.process_time()
-    if strategy == "bruteforce":
+    if strategy == BRUTE_FORCE:
         for i in range(k):
             # find the kth max
             #TODO: Implement
@@ -177,7 +181,7 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
             
             # do something like this to update timing information:
             # time_stats['operation_time_avg_ns'] = time_stats['operation_time_total_ns']/time_stats['n']
-    elif strategy == "unsorted_priorityqueue":
+    elif strategy == UNSORTED_PRIORITY_QUEUE:
         pq = UnsortedPriorityQueue()
         # use pq.add() to populate pq
         
