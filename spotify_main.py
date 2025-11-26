@@ -477,7 +477,7 @@ def plot_strategy_comparison(strategies: list[str], path_dataframe: pandas.DataF
     plt.savefig(f"./results/comparison-{title_suffix.replace(" and ", "-")}.png")
     plt.close()
 
-def run_experiement_1(gen_data : bool):
+def run_experiment_1(gen_data : bool):
     """run_experiement_1
 
     Generates the Dictionary Population Data and Plots it for the charts5000.csv set with an everaging of 10
@@ -518,7 +518,7 @@ def run_experiement_1(gen_data : bool):
     # Plot Full Comparison
     plot_strategy_comparison(strategies, path_dataframe, "All")
 
-def run_experiement_2(gen_data : bool):
+def run_experiment_2(gen_data : bool):
     """run_experiement_2
 
     Generates the Dictionary Population Data and Plots it for the charts20000.csv set with an averaging of 5
@@ -557,7 +557,7 @@ def run_experiement_2(gen_data : bool):
     # Plot Full Comparison
     plot_strategy_comparison(strategies, path_dataframe, "All")
     
-def run_experiement_3(gen_data : bool):
+def run_experiment_3(gen_data : bool):
     """run_experiement_3
 
     Generates the Dictionary Population Data and Plots it for the charts50000.csv set with an averaging of 5
@@ -716,9 +716,9 @@ if __name__ == "__main__":
     #compute_correct_dataset_experiment_2(dataframe)
     #generate_larger_datasets_experiment_3()
 
-    #run_experiement_1(GEN_DATA)
-    #run_experiement_2(GEN_DATA)
-    #run_experiement_3(GEN_DATA)
+    #run_experiment_1(GEN_DATA)
+    #run_experiment_2(GEN_DATA)
+    #run_experiment_3(GEN_DATA)
     
     run_optimization_experiment_1(GEN_DATA)
 
