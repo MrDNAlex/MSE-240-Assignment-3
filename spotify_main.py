@@ -601,12 +601,12 @@ def run_optimization_experiment_1(gen_data : bool):
     A function for benchmarking different optimizations of the Binary Search Tree Methods
     """
     
-    filename = "data/charts5000.csv" # small file for debugging
+    filename = "data/charts20000.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
     
-    average = 2
+    average = 5
     
-    strategies = [BINARY_SEARCH_TREE, AVL_TREE, BINARY_SEARCH_TREE_OP1, AVL_TREE_OP1, AVL_TREE_OP2]
+    strategies = [BUILT_IN_DICT, BINARY_SEARCH_TREE, AVL_TREE, BINARY_SEARCH_TREE_OP1, AVL_TREE_OP1, AVL_TREE_OP2]
     
     # Generate the Data if necessary
     if gen_data:
