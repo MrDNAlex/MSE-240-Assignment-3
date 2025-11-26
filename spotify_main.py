@@ -5,6 +5,7 @@
 
 # data processing imports
 import pandas
+
 from plotting import *
 from dataset_gen import *
 from dictionary_manipulation import *
@@ -50,15 +51,15 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
         for i in range(k):
             opp_start_time = time.process_time_ns()
             top_artist = ""
-            top_streams = 0
+            top_streams = -1
             for artist in dictionary.keys():
                 streams = dictionary[artist]
                 if streams > top_streams:
                     top_artist = artist
                     top_streams = streams
                     
-            
             top_k[top_artist] = top_streams
+            del dictionary[top_artist]
             opp_end_time = time.process_time_ns()
             
             time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
@@ -106,6 +107,51 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
             opp_end_time = time.process_time_ns()
             
             time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
+            
+    elif strategy == HEAP_PRIORITY_QUEUE:
+        pq = HeapPriorityQueue()
+        
+        for artist in dictionary.keys():
+            # Cache the Streams
+            streams = dictionary[artist]
+            
+            opp_start_time = time.process_time_ns()
+            
+            if len(pq) < k:
+                pq.add(streams, artist)
+            else:
+                min_pair = pq.min()
+                
+                if streams > min_pair[0]:
+                    pq.remove_min()
+                    pq.add(streams, artist)
+                
+            opp_end_time = time.process_time_ns()
+            
+            time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
+            
+    elif strategy == ADAPTABLE_PRIORITY_QUEUE:
+        pq = AdaptableHeapPriorityQueue()
+        
+        for artist in dictionary.keys():
+            # Cache the Streams
+            streams = dictionary[artist]
+            
+            opp_start_time = time.process_time_ns()
+            
+            if len(pq) < k:
+                pq.add(streams, artist)
+            else:
+                min_pair = pq.min()
+                
+                if streams > min_pair[0]:
+                    pq.remove_min()
+                    pq.add(streams, artist)
+                
+            opp_end_time = time.process_time_ns()
+            
+            time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time       
+    
     else:
         raise ValueError(f"Unrecognized top k strategy '{strategy}'.")
     
@@ -200,6 +246,11 @@ def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_
                 top_k_stats = find_top_k(dictionary, topk_strategy, k)
                 top_k_stats["dict_strategy"] = dictionary_strategy
                 
+                # Reinitialize each run for the Brute Force Algorithm due to how it works
+                if topk_strategy == BRUTE_FORCE:
+                    dictionary = initialize_dictionary(dictionary_strategy)
+                    populate_dictionary_streams(sampled_data, dictionary)
+                
                 results.append(top_k_stats)
             
             paths.append(save_results_to_csv(results, f"topk-run{avg}", f"topk-{topk_strategy}-{n}"))
@@ -217,7 +268,7 @@ def run_topk_experiment_1(gen_data):
 
     #strategies = [BRUTE_FORCE, UNSORTED_PRIORITY_QUEUE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
 
-    strategies = [BRUTE_FORCE, UNSORTED_PRIORITY_QUEUE, SORTED_PRIORITY_QUEUE]
+    strategies = [BRUTE_FORCE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
 
     if gen_data:
         path_dataframe = pandas.DataFrame()
