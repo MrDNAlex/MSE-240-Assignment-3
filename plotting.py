@@ -182,7 +182,8 @@ def plot_strategy_comparison_topk(strategies: list[str], path_dataframe: pandas.
             if ("avg" not in path):
                 continue
             paths.append(path)
-            labels.append(f"{strat}-avg" if "avg" in path else f"{strat}-run-{index}")
+            dir_name = os.path.dirname(path)
+            labels.append(f"{strat}-avg-{dir_name.split("-")[-1]}" if "avg" in path else f"{strat}-run-{index}")
             index += 1
     
     # Get some pretty colours
