@@ -16,10 +16,31 @@ import time
 
 # priority queue imports
 from datastructures.priority_queue.unsorted_priority_queue import UnsortedPriorityQueue
+from datastructures.priority_queue.priority_queue_base import PriorityQueueBase
 
 ###############
 # CORE LOGIC  #
 ###############
+
+def run_priority_queue(pq: PriorityQueueBase, dictionary, time_stats: dict, k: int):
+    for artist in dictionary.keys():
+        # Cache the Streams
+        streams = dictionary[artist]
+        
+        opp_start_time = time.process_time_ns()
+        
+        if len(pq) < k:
+            pq.add(streams, artist)
+        else:
+            min_pair = pq.min()
+            
+            if streams > min_pair[0]:
+                pq.remove_min()
+                pq.add(streams, artist)
+            
+        opp_end_time = time.process_time_ns()
+        
+        time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
 
 def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
     """ find_top_k
@@ -67,90 +88,22 @@ def find_top_k(dictionary, strategy, k=20, print_output=True) -> dict:
     elif strategy == UNSORTED_PRIORITY_QUEUE:
         pq = UnsortedPriorityQueue()
         
-        for artist in dictionary.keys():
-            # Cache the Streams
-            streams = dictionary[artist]
-            
-            opp_start_time = time.process_time_ns()
-            
-            if len(pq) < k:
-                pq.add(streams, artist)
-            else:
-                min_pair = pq.min()
-                
-                if streams > min_pair[0]:
-                    pq.remove_min()
-                    pq.add(streams, artist)
-                
-            opp_end_time = time.process_time_ns()
-            
-            time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
+        run_priority_queue(pq, dictionary, time_stats, k)
          
     elif strategy == SORTED_PRIORITY_QUEUE:
         pq = SortedPriorityQueue()
         
-        for artist in dictionary.keys():
-            # Cache the Streams
-            streams = dictionary[artist]
-            
-            opp_start_time = time.process_time_ns()
-            
-            if len(pq) < k:
-                pq.add(streams, artist)
-            else:
-                min_pair = pq.min()
-                
-                if streams > min_pair[0]:
-                    pq.remove_min()
-                    pq.add(streams, artist)
-                
-            opp_end_time = time.process_time_ns()
-            
-            time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
+        run_priority_queue(pq, dictionary, time_stats, k)
             
     elif strategy == HEAP_PRIORITY_QUEUE:
         pq = HeapPriorityQueue()
         
-        for artist in dictionary.keys():
-            # Cache the Streams
-            streams = dictionary[artist]
-            
-            opp_start_time = time.process_time_ns()
-            
-            if len(pq) < k:
-                pq.add(streams, artist)
-            else:
-                min_pair = pq.min()
-                
-                if streams > min_pair[0]:
-                    pq.remove_min()
-                    pq.add(streams, artist)
-                
-            opp_end_time = time.process_time_ns()
-            
-            time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
+        run_priority_queue(pq, dictionary, time_stats, k)
             
     elif strategy == ADAPTABLE_PRIORITY_QUEUE:
         pq = AdaptableHeapPriorityQueue()
         
-        for artist in dictionary.keys():
-            # Cache the Streams
-            streams = dictionary[artist]
-            
-            opp_start_time = time.process_time_ns()
-            
-            if len(pq) < k:
-                pq.add(streams, artist)
-            else:
-                min_pair = pq.min()
-                
-                if streams > min_pair[0]:
-                    pq.remove_min()
-                    pq.add(streams, artist)
-                
-            opp_end_time = time.process_time_ns()
-            
-            time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time       
+        run_priority_queue(pq, dictionary, time_stats, k)
     
     else:
         raise ValueError(f"Unrecognized top k strategy '{strategy}'.")
