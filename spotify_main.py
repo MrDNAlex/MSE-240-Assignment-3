@@ -25,6 +25,15 @@ from datastructures.priority_queue.unsorted_priority_queue import UnsortedPriori
 from datastructures.search_tree.binary_search_tree import TreeMap
 from datastructures.search_tree.avl_tree import AVLTreeMap 
 
+# Priority Queue Imports
+from datastructures.priority_queue.sorted_priority_queue import SortedPriorityQueue
+from datastructures.priority_queue.heap_priority_queue import HeapPriorityQueue
+from datastructures.priority_queue.adaptable_heap_priority_queue import AdaptableHeapPriorityQueue
+
+# Optimization Imports
+from datastructures.optimizations.binary_search_tree_op1 import TreeMapOp1
+from datastructures.optimizations.avl_tree_op1 import AVLTreeMapOp1 
+
 # CONSTANTS
 DEFAULT_RANDOM_SEED = 20251128
 
@@ -35,6 +44,12 @@ AVL_TREE = "avl_tree"
 CHAIN_HASHMAP = "chain_hashmap"
 PROBE_HASHMAP = "probe_hashmap"
 BUILT_IN_DICT = "builtin_dict"
+SORTED_PRIORITY_QUEUE = 'sorted_priority_queue'
+HEAP_PRIORITY_QUEUE = 'heap_priority_queue'
+ADAPTABLE_PRIORITY_QUEUE = 'adaptable_priority_queue'
+
+BINARY_SEARCH_TREE_OP1 = "bst_op1"
+AVL_TREE_OP1 = "avl_tree_op1"
 
 ###############
 # CORE LOGIC  #
@@ -56,6 +71,10 @@ def initialize_dictionary(strategy : str):
         return ProbeHashMap()
     elif strategy == BUILT_IN_DICT:
         return {}
+    elif strategy == AVL_TREE_OP1:
+        return AVLTreeMapOp1()
+    elif strategy == BINARY_SEARCH_TREE_OP1:
+        return TreeMapOp1()
     
     # unexpected value
     raise ValueError(f"Unrecognized dictionary strategy '{strategy}'.")
@@ -567,6 +586,35 @@ def run_experiement_3(gen_data : bool):
     # Plot Full Comparison
     plot_strategy_comparison(strategies, path_dataframe, "All")
 
+def run_optimization_experiment_1(gen_data : bool):
+    """run_optimization_experiment_1
+    
+    A function for benchmarking different optimizations of the Binary Search Tree Methods
+    """
+    
+    filename = "data/charts20000.csv" # small file for debugging
+    dataframe = pandas.read_csv(filename, encoding="latin1")
+    
+    average = 5
+    
+    strategies = [BINARY_SEARCH_TREE, AVL_TREE, BINARY_SEARCH_TREE_OP1, AVL_TREE_OP1]
+    
+    # Generate the Data if necessary
+    if gen_data:
+        path_dataframe = pandas.DataFrame()
+
+        for strat in strategies:
+            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, 100)
+
+        path_dataframe.to_csv("./results/optimization-experiment-4-paths.csv", index=False)
+
+    # Plot Data
+    path_dataframe = pandas.read_csv("./results/optimization-experiment-4-paths.csv")
+    
+    # Plot Full Comparison
+    plot_strategy_comparison(strategies, path_dataframe, "All")
+
+
 def compute_correct_dataset_experiment_2(dataframe: pandas.DataFrame):
     """compute_correct_dataset_experiment_2
     
@@ -661,7 +709,9 @@ if __name__ == "__main__":
 
     #run_experiement_1(GEN_DATA)
     #run_experiement_2(GEN_DATA)
-    run_experiement_3(GEN_DATA)
+    #run_experiement_3(GEN_DATA)
+    
+    run_optimization_experiment_1(GEN_DATA)
 
     #
     # find the top k 
