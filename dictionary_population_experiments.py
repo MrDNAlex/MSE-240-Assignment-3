@@ -217,6 +217,13 @@ def run_experiment_4(gen_data : bool):
     plot_strategy_comparison(strategies, path_dataframe, "All", experiment_name)
 
 def run_experiment_5(gen_data: bool):
+    """run_experiement_4
+
+    Creates a Histogram of the Average times to populate a Dictionary based on it's chosen startegy using the full Dataset
+
+    Paremeters:
+        gen_data (bool): Boolean determining whether data should be generated
+    """
     
     filename = "data/charts.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
@@ -273,7 +280,7 @@ def run_experiment_5(gen_data: bool):
 def run_optimization_experiment_1(gen_data : bool):
     """run_optimization_experiment_1
     
-    A function for benchmarking different optimizations of the Binary Search Tree Methods
+    A function for benchmarking different optimizations of the Binary Search Tree Methods on the charts20000.csv Dataset
     """
     
     filename = "data/charts20000.csv" # small file for debugging
