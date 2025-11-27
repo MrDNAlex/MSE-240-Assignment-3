@@ -2,6 +2,10 @@ from plotting import *
 from constants import *
 from dictionary_manipulation import *
 
+###############
+# CORE LOGIC  #
+###############
+
 def populate_experiment_1(dataframe : pandas.DataFrame, strategy: str, average: int, experiment_name: str, num_data_points: int = 100):
     """populate_experiment_1
 
@@ -45,6 +49,10 @@ def populate_experiment_1(dataframe : pandas.DataFrame, strategy: str, average: 
     avg_results = average_results(total_results)
     paths.append(save_results_to_csv(avg_results, f"populate-avg", f"populate-{strategy}", experiment_name))
     return paths
+
+#########################
+# EXPERIMENT FUNCTIONS  #
+#########################
 
 def run_experiment_1(gen_data : bool):
     """run_experiement_1
