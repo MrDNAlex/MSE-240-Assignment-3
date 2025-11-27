@@ -173,9 +173,15 @@ def average_results(results: list[list[dict]]):
         avg_row = {}
     
         for key in keys:
-                
+            
+            # Check and Make sure all Bools are True, if not assign False
+            if isinstance(results[0][0][key], bool):
+                avg_row[key] = all(results[j][i][key] for j in range(avg_count))
+                continue
+            
             # Check if it isn't an Number type, if not, assign the value
             if not isinstance(results[0][0][key], (int, float)):
+                
                 avg_row[key] = results[0][0][key]
                 continue
             

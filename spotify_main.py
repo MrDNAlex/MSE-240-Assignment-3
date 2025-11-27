@@ -152,7 +152,7 @@ def find_top_k(dictionary, strategy, valid_top_k: dict, k=20) -> dict:
     time_stats['total_time_s'] = end_time_s - start_time_s
     
     if not time_stats["valid_top_k"]:
-        print(f"Invalid TopK Detected! {strategy} {k}")
+        print(f"Invalid TopK Detected! {strategy} {k} {time_stats['n']}")
     
     return time_stats
 
@@ -242,11 +242,6 @@ def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_
                 top_k_stats = find_top_k(dictionary.copy(), topk_strategy, valid_top_k, k)
                 top_k_stats["dict_strategy"] = dictionary_strategy
                 
-                # Reinitialize each run for the Brute Force Algorithm due to how it works
-                #if topk_strategy == BRUTE_FORCE:
-                #    dictionary = initialize_dictionary(dictionary_strategy)
-                #    populate_dictionary_streams(sampled_data, dictionary)
-                
                 results.append(top_k_stats)
             
             paths.append(save_results_to_csv(results, f"topk-run{avg}", f"topk-{topk_strategy}-{n}", experiment_name))
@@ -299,7 +294,7 @@ def run_topk_experiment_2(gen_data):
     path_dataframe = pandas.read_csv(f"./results/{expirement_name}/topk-experiment-2-paths.csv")
 
     plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
-    
+
 ##################
 # MAIN FUNCTION  #
 ##################

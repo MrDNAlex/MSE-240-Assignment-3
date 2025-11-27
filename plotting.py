@@ -71,6 +71,9 @@ def plot_subplots_topk(paths : list[str], colors: list, labels: list[str]):
     
         dataframe = pandas.read_csv(paths[i])
         x_axis = dataframe['k']
+        bad_rows = dataframe[dataframe['valid_top_k'] == False]
+        bad_x = bad_rows['k']
+        bad_y = bad_rows['total_time_s']
     
         # Total Time
         axes[0].plot(x_axis, dataframe['total_time_s'], color=colors[i], label=labels[i])
@@ -83,7 +86,10 @@ def plot_subplots_topk(paths : list[str], colors: list, labels: list[str]):
         axes[1].set_xlabel("Number of Sampled Songs")
         axes[1].set_ylabel("Total Lookup Time to Populate (ms)")
         axes[1].legend()
-
+        
+        axes[0].scatter(bad_x, bad_y, color='red', s=75, label="Invalid TopK")
+        axes[1].scatter(bad_x, bad_y, color='red', s=75, label="Invalid TopK")
+        
 def plot_single_strategy(paths : list[str]):
     """plot_single_strategy
     
