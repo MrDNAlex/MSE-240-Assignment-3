@@ -202,6 +202,59 @@ def run_experiment_4(gen_data : bool):
     # Plot Full Comparison
     plot_strategy_comparison(strategies, path_dataframe, "All", experiment_name)
 
+def run_experiment_5(gen_data: bool):
+    
+    filename = "data/charts.csv" # small file for debugging
+    dataframe = pandas.read_csv(filename, encoding="latin1")
+    
+    average = 5
+    experiment_name = "Experiment5"
+    strategies = [SORTED_TABLE_MAP, CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT]
+
+    if gen_data:
+        path_dataframe = pandas.DataFrame()
+        
+        for strat in strategies:
+            results = []
+            
+            for _ in range(average):
+                # Initialize, populate and append data
+                dictionary = initialize_dictionary(strat)
+                pop_results = populate_dictionary(dataframe, dictionary)
+                pop_results['n'] = len(dataframe)
+                pop_results['strategy'] = strat
+                
+                results.append(pop_results)
+                
+            path_dataframe[strat] = [save_results_to_csv(results, f"populate-run", f"populate-{strat}", experiment_name)]
+        
+        path_dataframe.to_csv(f"./results/{experiment_name}/populate-experiment-5-paths.csv", index=False)
+
+    path_dataframe = pandas.read_csv(f"./results/{experiment_name}/populate-experiment-5-paths.csv")
+
+    avg_times = {} 
+
+    for strat in strategies:
+        strat_times = []
+
+        for path in path_dataframe[strat]:
+            df = pandas.read_csv(path)
+            strat_times.append(df["total_time"].iloc[0])
+
+        avg_times[strat] = strat_times
+
+    # Build histogram data
+    all_means = [pandas.Series(times).mean() for times in avg_times.values()]
+    labels = strategies
+
+    plt.figure(figsize=(16, 10))
+    plt.bar(labels, all_means)
+    plt.xlabel("Dictionary Strategy")
+    plt.ylabel("Average Populate Time (s)")
+    plt.title("Experiment 5 — Average total_time Per Strategy")
+    plt.tight_layout()
+    plt.savefig(f"./results/{experiment_name}/populate-histogram.png")
+
 def run_optimization_experiment_1(gen_data : bool):
     """run_optimization_experiment_1
     
