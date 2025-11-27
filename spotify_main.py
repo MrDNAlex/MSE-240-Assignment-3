@@ -160,63 +160,6 @@ def find_top_k(dictionary, strategy, valid_top_k: dict, k=20) -> dict:
 # EXPERIMENT FUNCTIONS  #
 #########################
 
-def dictionary_experiment_1(dataframe, print_output=True):
-    """Example function that compares dictionary/map data structures
-        dataframe: a pandas dataframe containing the full data set
-        print_output: boolean value indicating whether output of current status should be printed (default True)
-    """
-
-    # setup experiment variables
-    results = []
-    experiment_step = len(dataframe)//20
-
-    for n in range(experiment_step, len(dataframe), experiment_step):
-        # setup data
-        dataframe_sampled = dataframe.sample(n=n,random_state=DEFAULT_RANDOM_SEED) # sample the dataframe to be size n
-        for strategy in ["unsorted_table_map", "sorted_table_map"]:
-            dictionary = initialize_dictionary(strategy)
-            # populate dictionary for given size and strategy
-            result_populating = populate_dictionary(dataframe_sampled, dictionary)
-            result_populating['n'] = n
-            result_populating['strategy'] = strategy
-            results.append(result_populating)
-            
-            if print_output:
-                print(f"{strategy} (n={len(dataframe['artists'])}):")
-                print(f"\tPopulating the dictionary took {result_populating['total_time']} seconds.")
-                print(f"\t{result_populating['lookup_n']} lookups took an average of {result_populating['lookup_time_avg_ns']}ns")
-                print(f"\t{result_populating['add_n']} adds took an average of {result_populating['add_time_avg_ns']}ns")
-    save_results_to_csv(results, "dictionary", "experiment1")
-        
-def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
-    """Example function that compares finding the top k Spotify artists
-        dataframe: a pandas dataframe containing the full data set
-        print_output: boolean value indicating whether output of current status should be printed (default True)
-    """
-
-    # setup experiment variables
-    results_topk = [] #list to track results
-    step_n = len(dataframe)//10 # step through 10 equal sizes of the data set
-
-    # loop through dataset sizes
-    for n in range(step_n, len(dataframe), step_n):
-        # setup data
-        dataframe_sampled = dataframe.sample(n=n,random_state=DEFAULT_RANDOM_SEED) # sample the dataframe to be size n
-        dictionary = initialize_dictionary(dictionary_strategy)
-        populate_dictionary(dataframe_sampled, dictionary) # build the dictionary
-        
-        #loop through strategies
-        for strategy in ["bruteforce", "priorityqueue"]:
-            # loop through k values if relevant:
-            for k in [20]:
-                #run experiment
-                if print_output:
-                    print(f"Top-k strategy '{strategy}'\t(n={n} k={k})")
-                #time_stats = find_top_k(dictionary, strategy, k=k, print_output=False)
-                #results_topk.append(time_stats)
-    # save output into a file
-    save_results_to_csv(results_topk, "topk", "topk_experiment1")
-
 def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_data_points, average, experiment_name: str, max_k: int = 101):
     
     paths = []
@@ -409,15 +352,6 @@ def run_topk_experiment_5(gen_data):
 if __name__ == "__main__":
 
     GEN_DATA = True
-    filename = "data/charts5000.csv" # small file for debugging
-    #filename = "data/charts.csv" # full data set
-    #filename = "data/charts20000.csv" # expanded data set
-    
-    dataframe = pandas.read_csv(filename, encoding="latin1")
-    
-    #compute_correct_dataset_experiment_2(dataframe)
-    #generate_larger_datasets_experiment_3()
-
     #run_experiment_1(GEN_DATA)
     #run_experiment_2(GEN_DATA)
     #run_experiment_3(GEN_DATA)
@@ -430,11 +364,5 @@ if __name__ == "__main__":
     #run_topk_experiment_2(GEN_DATA)
     #run_topk_experiment_3(GEN_DATA)
     #run_topk_experiment_4(GEN_DATA)
-    run_topk_experiment_5(GEN_DATA)
+    #run_topk_experiment_5(GEN_DATA)
 
-    #
-    # find the top k 
-    #
-
-    # find the top k
-    # find_top_k(dictionary, "bruteforce", k=20, print_output=True)
