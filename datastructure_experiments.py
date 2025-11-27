@@ -209,7 +209,7 @@ def run_experiment_5(gen_data: bool):
     
     average = 5
     experiment_name = "Experiment5"
-    strategies = [SORTED_TABLE_MAP, CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT]
+    strategies = [SORTED_TABLE_MAP, PROBE_HASHMAP, BUILT_IN_DICT]
 
     if gen_data:
         path_dataframe = pandas.DataFrame()

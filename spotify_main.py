@@ -337,6 +337,64 @@ def run_topk_experiment_4(gen_data):
 
     plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
 
+def run_topk_experiment_5(gen_data):
+    filename = "data/charts5000.csv" # small file for debugging
+    dataframe = pandas.read_csv(filename, encoding="latin1")
+    average = 5
+    experiment_name = "TopKExperiment5"
+
+    strategies = [BRUTE_FORCE, SORTED_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
+
+    if gen_data:
+        path_dataframe = pandas.DataFrame()
+
+        for strat in strategies:
+            results = []
+            
+            dictionary = initialize_dictionary(BUILT_IN_DICT)
+            populate_dictionary_streams(dataframe, dictionary)
+            
+            for k in range(5, 21, 5):
+            
+                valid_top_k = create_topk_validation_set(dictionary.copy(), k)
+            
+                for _ in range(average):
+                    top_k_stats = find_top_k(dictionary.copy(), strat, valid_top_k, k)
+                    top_k_stats["dict_strategy"] = BUILT_IN_DICT
+                    
+                    results.append(top_k_stats)
+                
+                path_dataframe[f"{strat}-{k}"] = [save_results_to_csv(results, f"topk-run", f"topk-{strat}-{k}", experiment_name)]
+                
+        path_dataframe.to_csv(f"./results/{experiment_name}/topk-experiment-5-paths.csv", index=False)
+
+    # Plot Data
+    path_dataframe = pandas.read_csv(f"./results/{experiment_name}/topk-experiment-5-paths.csv")
+             
+    avg_times = {} 
+
+    for strat in strategies:
+        strat_times = []
+
+        for path in path_dataframe[strat]:
+            df = pandas.read_csv(path)
+            strat_times.append(df["total_time"].iloc[0])
+
+        avg_times[strat] = strat_times
+
+    # Build histogram data
+    all_means = [pandas.Series(times).mean() for times in avg_times.values()]
+    labels = strategies
+
+    plt.figure(figsize=(16, 10))
+    plt.bar(labels, all_means)
+    plt.xlabel("Top K Strategy")
+    plt.ylabel("Average Top K Time (s)")
+    plt.title("Experiment 5 — Average Time to find the Top K Artists")
+    plt.tight_layout()
+    plt.savefig(f"./results/{experiment_name}/populate-histogram.png")
+
+
 ##################
 # MAIN FUNCTION  #
 ##################
