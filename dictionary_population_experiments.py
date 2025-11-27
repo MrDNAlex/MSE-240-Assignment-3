@@ -209,8 +209,7 @@ def run_experiment_4(gen_data : bool):
     # Plot every Strategy
     for col in path_dataframe.columns:
         plot_single_strategy(path_dataframe[col])
-    
-    plot_strategy_comparison([BINARY_SEARCH_TREE, AVL_TREE], path_dataframe,  f"{BINARY_SEARCH_TREE} and {AVL_TREE}", experiment_name)
+
     plot_strategy_comparison([CHAIN_HASHMAP, PROBE_HASHMAP, BUILT_IN_DICT], path_dataframe, f"{CHAIN_HASHMAP} and {PROBE_HASHMAP} and {BUILT_IN_DICT}", experiment_name)
     
     # Plot Full Comparison

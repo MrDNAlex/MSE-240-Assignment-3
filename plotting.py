@@ -83,14 +83,14 @@ def plot_subplots_topk(paths : list[str], colors: list, labels: list[str]):
     
         # Total Time
         axes[0].plot(x_axis, dataframe['total_time_s'], color=colors[i], label=labels[i])
-        axes[0].set_xlabel("Number of Sampled Songs")
-        axes[0].set_ylabel("Total Time to Populate (seconds)")
+        axes[0].set_xlabel("Number of Top Artists")
+        axes[0].set_ylabel("Total Time to Find Top K Artists (seconds)")
         axes[0].legend()
         
         # Operational Time
         axes[1].plot(x_axis, dataframe['operation_time_total_ns']*ns_to_ms, color=colors[i], label=labels[i])
-        axes[1].set_xlabel("Number of Sampled Songs")
-        axes[1].set_ylabel("Total Lookup Time to Populate (ms)")
+        axes[1].set_xlabel("Number of Top Artists")
+        axes[1].set_ylabel("Total Time of Operations to Find Top K Artists (ms)")
         axes[1].legend()
         
         axes[0].scatter(bad_x, bad_y, color='red', s=75, label="Invalid TopK")
@@ -211,7 +211,7 @@ def plot_strategy_comparison_topk(strategies: list[str], path_dataframe: pandas.
     plot_subplots_topk(paths, colors, labels)
     
     # Add Titles and Save Plots
-    plt.suptitle(f"Comparison of the Averages of Similar typed Dictionary Population ({title_suffix}) ({experiment_name})")
+    plt.suptitle(f"Comparison Different Datastructures to Find the Top K Artists ({title_suffix}) ({experiment_name})")
     plt.tight_layout()
     plt.savefig(f"./results/{experiment_name}/comparison-{title_suffix.replace(" and ", "-")}.png")
     plt.close()
