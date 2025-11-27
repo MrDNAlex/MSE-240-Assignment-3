@@ -252,7 +252,7 @@ def run_experiment_5(gen_data: bool):
     plt.bar(labels, all_means)
     plt.xlabel("Dictionary Strategy")
     plt.ylabel("Average Populate Time (s)")
-    plt.title("Experiment 5 — Average total_time Per Strategy")
+    plt.title("Experiment 5 — Average total_time to Populate a Dictionary Per Strategy for Full Dataset")
     plt.tight_layout()
     plt.savefig(f"./results/{experiment_name}/populate-histogram.png")
 

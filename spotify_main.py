@@ -338,7 +338,7 @@ def run_topk_experiment_4(gen_data):
     plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
 
 def run_topk_experiment_5(gen_data):
-    filename = "data/charts5000.csv" # small file for debugging
+    filename = "data/charts50000.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
     average = 5
     experiment_name = "TopKExperiment5"
@@ -370,27 +370,34 @@ def run_topk_experiment_5(gen_data):
 
     # Plot Data
     path_dataframe = pandas.read_csv(f"./results/{experiment_name}/topk-experiment-5-paths.csv")
-             
-    avg_times = {} 
+         
+    labels = []    
+    all_means = [] 
 
     for strat in strategies:
-        strat_times = []
+        for k in range(10, 21, 5):
+            col = f"{strat}-{k}"
+            if col not in path_dataframe.columns:
+                continue
 
-        for path in path_dataframe[strat]:
-            df = pandas.read_csv(path)
-            strat_times.append(df["total_time"].iloc[0])
+            times = []
 
-        avg_times[strat] = strat_times
+            for path in path_dataframe[col].dropna():
+                df = pandas.read_csv(path)
+                times.extend(df["total_time_s"].tolist())
 
-    # Build histogram data
-    all_means = [pandas.Series(times).mean() for times in avg_times.values()]
-    labels = strategies
+            if len(times) == 0:
+                continue
 
-    plt.figure(figsize=(16, 10))
+            mean_time = pandas.Series(times).mean()
+            labels.append(f"{str(strat)}-k={k}")
+            all_means.append(mean_time)
+
+    plt.figure(figsize=(25, 10))
     plt.bar(labels, all_means)
     plt.xlabel("Top K Strategy")
     plt.ylabel("Average Top K Time (s)")
-    plt.title("Experiment 5 — Average Time to find the Top K Artists")
+    plt.title("Experiment 5 — Average Time to find the Top K Artists in Full Dataset")
     plt.tight_layout()
     plt.savefig(f"./results/{experiment_name}/populate-histogram.png")
 
@@ -415,12 +422,15 @@ if __name__ == "__main__":
     #run_experiment_2(GEN_DATA)
     #run_experiment_3(GEN_DATA)
     #run_experiment_4(GEN_DATA)
-    run_experiment_5(GEN_DATA)
+    #run_experiment_5(GEN_DATA)
     
     #run_optimization_experiment_1(GEN_DATA)
     
     #run_topk_experiment_1(GEN_DATA)
     #run_topk_experiment_2(GEN_DATA)
+    #run_topk_experiment_3(GEN_DATA)
+    #run_topk_experiment_4(GEN_DATA)
+    run_topk_experiment_5(GEN_DATA)
 
     #
     # find the top k 
