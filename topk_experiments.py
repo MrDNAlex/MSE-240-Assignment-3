@@ -12,7 +12,18 @@ from dictionary_manipulation import *
 # CORE LOGIC  #
 ###############
 
-def create_topk_validation_set(dictionary, k):
+def create_topk_validation_set(dictionary: dict, k: int):
+    """create_topk_validation_set
+
+    Creates a Dictionary that has the Brute Force Top K Artists, used to validate against other structures
+
+    Args:
+        dictionary (dict): The Dictionary Containing all Artistst to Filter from
+        k (int): Number of Top Artists 
+
+    Returns:
+        top_k (dict): The Top K Artistst in a Dictionary
+    """
     
     top_k = initialize_dictionary(BUILT_IN_DICT)
     
@@ -32,6 +43,15 @@ def create_topk_validation_set(dictionary, k):
     return top_k
 
 def is_valid_topk(valid_top_k: dict, priority_queue: dict):
+    """is_valid_topk
+
+    Args:
+        valid_top_k (dict): The Dictionary that is the Valid Top K Dataset
+        priority_queue (dict): Priority Queue to Evaluate if it has the Top K Dataset
+
+    Returns:
+        bool: True if the Priority Queue has the correct Top K Artistst
+    """
     
     pq_topk = initialize_dictionary(BUILT_IN_DICT)
     
@@ -41,7 +61,15 @@ def is_valid_topk(valid_top_k: dict, priority_queue: dict):
     
     return valid_top_k == pq_topk
     
-def run_priority_queue(pq, dictionary, time_stats: dict, k: int):
+def run_priority_queue(pq, dictionary: dict, time_stats: dict, k: int):
+    """run_priority_queue
+
+    Args:
+        pq (Priority Queue): The Priority Queue to fill with Top K Artists
+        dictionary (dict): The Dictionary containing the Artist Dataset
+        time_stats (dict): The Time Stats to Fill Info into
+        k (int): Number of Top Artists
+    """
     
     # Loop through all Artists
     for artist in dictionary.keys():
@@ -63,13 +91,14 @@ def run_priority_queue(pq, dictionary, time_stats: dict, k: int):
         
         time_stats['operation_time_total_ns'] += opp_end_time - opp_start_time
 
-def find_top_k(dictionary, strategy, valid_top_k: dict, k=20) -> dict:
+def find_top_k(dictionary: dict, strategy: str, valid_top_k: dict, k=20) -> dict:
     """ find_top_k
         Finds the top k Spotify artists from a populated dictionary/map object
 
-        dictionary: a populated dictionary/map object
-        k: the number of top artists to find (default 20)
-        print_output: boolean value indicating whether output should be printed (default True)
+        dictionary (dict): A populated dictionary/map object
+        strategy (str): Name of the Startegy to use
+        valid_top_k (dict): Dictionary containing the Correct Top K Artists
+        k (int): the number of top artists to find (default 20)
 
         returns a dictionary with timing data
     """
@@ -150,7 +179,21 @@ def find_top_k(dictionary, strategy, valid_top_k: dict, k=20) -> dict:
 # EXPERIMENT FUNCTIONS  #
 #########################
 
-def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_data_points, average, experiment_name: str, max_k: int = 101):
+def topk_experiment_custom_1(dataframe: pandas.DataFrame, dictionary_strategy: str, topk_strategy: str, num_data_points: int, average: int, experiment_name: str, max_k: int = 101):
+    """topk_experiment_custom_1
+
+    Args:
+        dataframe (pandas.DataFrame): Dataframe containing all the Artists
+        dictionary_strategy (str): Name of the Dictionary Strategy to Use
+        topk_strategy (str): Name of the Top K Startegy to use
+        num_data_points (int): Number of times to split the Dataset
+        average (int): Number of times to average the results over
+        experiment_name (str): Name of the Experiment
+        max_k (int, optional): Number of Max K Artists to Look for. Defaults to 101.
+
+    Returns:
+        [str]: Array of Paths to the Files Containing the Data to plot
+    """
     
     paths = []
     num_of_steps = len(dataframe) // num_data_points
@@ -183,7 +226,14 @@ def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_
     
     return paths   
 
-def run_topk_experiment_1(gen_data):
+def run_topk_experiment_1(gen_data: bool):
+    """run_topk_experiment_1
+    
+    Runs a Top K Experiment on all Strategies using the 5k Dataset
+
+    Args:
+        gen_data (bool): Whether to Generate the Data or Not
+    """
     filename = "data/charts5000.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
     average = 5
@@ -204,7 +254,14 @@ def run_topk_experiment_1(gen_data):
 
     plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
     
-def run_topk_experiment_2(gen_data):
+def run_topk_experiment_2(gen_data: bool):
+    """run_topk_experiment_2
+    
+    Runs a Top K Experiment on all Strategies except for Unsorted Priority Queue using the 20k Dataset
+
+    Args:
+        gen_data (bool): Whether to Generate the Data or Not
+    """
     filename = "data/charts20000.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
     average = 5
@@ -226,7 +283,14 @@ def run_topk_experiment_2(gen_data):
 
     plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
 
-def run_topk_experiment_3(gen_data):
+def run_topk_experiment_3(gen_data: bool):
+    """run_topk_experiment_3
+    
+    Runs a Top K Experiment on all Strategies except for Unsorted Priority Queue using the 50k Dataset
+
+    Args:
+        gen_data (bool): Whether to Generate the Data or Not
+    """
     filename = "data/charts50000.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
     average = 5
@@ -248,7 +312,14 @@ def run_topk_experiment_3(gen_data):
 
     plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
 
-def run_topk_experiment_4(gen_data):
+def run_topk_experiment_4(gen_data: bool):
+    """run_topk_experiment_4
+    
+    Runs a Top K Experiment on all Strategies except for Unsorted Priority Queue using the Full Dataset
+
+    Args:
+        gen_data (bool): Whether to Generate the Data or Not
+    """
     filename = "data/charts.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
     average = 1
@@ -270,7 +341,14 @@ def run_topk_experiment_4(gen_data):
 
     plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
 
-def run_topk_experiment_5(gen_data):
+def run_topk_experiment_5(gen_data: bool):
+    """run_topk_experiment_5
+    
+    Runs a Top K Experiment on the top 3 Strategies, and generates a Histogram of the Average time to find the Top K using the Full Dataset
+
+    Args:
+        gen_data (bool): Whether to Generate the Data or Not
+    """
     filename = "data/charts.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
     average = 5

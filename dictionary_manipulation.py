@@ -60,7 +60,7 @@ def initialize_dictionary(strategy : str):
     raise ValueError(f"Unrecognized dictionary strategy '{strategy}'.")
 
 
-def populate_dictionary(dataframe, dictionary) -> dict:
+def populate_dictionary(dataframe: pandas.DataFrame, dictionary) -> dict:
     """ populate_dictionary
         Populates a dictionary (aka map) object from data in a dataframe
 
@@ -117,7 +117,13 @@ def populate_dictionary(dataframe, dictionary) -> dict:
     time_stats['add_time_avg_ns'] = time_stats['add_time_total_ns']/time_stats['add_n']
     return time_stats
 
-def populate_dictionary_streams(dataframe, dictionary) -> dict:
+def populate_dictionary_streams(dataframe: pandas.DataFrame, dictionary) -> dict:
+    """populate_dictionary_streams
+
+    Args:
+        dataframe (pandas.DataFrame): The Dataframe containing Top Charts
+        dictionary (dict): The Dictionary to Populate with the Streams per Artist
+    """
     
     for i in range(len(dataframe["artists"])):
         artist_list = ast.literal_eval(dataframe["artists"][i])
@@ -133,8 +139,10 @@ def save_results_to_csv(results : list[dict], prefix : str, dir: str, experiment
     """ save_results
         saves the results of an experiment to ./results/
 
-        results: a list a dictionaries representing each row in the results
-        prefix: a string for the file prefix
+        results (list[dict]): a list a dictionaries representing each row in the results
+        prefix (str): a string for the file prefix
+        dir (str): The Name of the Directory to store the files in
+        experiment_name (str): Name of the Experiment, acts as another Folder Name
     """
     
     if not os.path.exists(f"./results/"):
@@ -159,10 +167,10 @@ def average_results(results: list[list[dict]]):
     Creates an average data set list from a list of multiple runs
     
     Parameters:
-        results (list[list[dict]]) - List of the Lists of Dictionaries for an experiments results
+        results (list[list[dict]]): List of the Lists of Dictionaries for an experiments results
     
     Returns:
-        avg_results (list[dict]) - A List of Dictionary with the averaged results 
+        avg_results (list[dict]): A List of Dictionary with the averaged results 
     """
     
     avg_results = []

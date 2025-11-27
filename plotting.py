@@ -102,7 +102,7 @@ def plot_single_strategy(paths : list[str]):
     Makes a Giant Plot with Subplots of all Data that can be compared Where all X Values are the Number of Sampled Songs and the Y Values are the Timings and Number of Lookups or Adding for Dictionary operations
     
     Parameters:
-        paths (list[str]) - The list of file paths for the Strategy data to plot
+        paths (list[str]): The list of file paths for the Strategy data to plot
     """
 
     common_path = os.path.dirname(paths[0])
