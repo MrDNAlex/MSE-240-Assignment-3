@@ -295,6 +295,51 @@ def run_topk_experiment_2(gen_data):
 
     plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
 
+def run_topk_experiment_3(gen_data):
+    filename = "data/charts50000.csv" # small file for debugging
+    dataframe = pandas.read_csv(filename, encoding="latin1")
+    average = 5
+    num_of_points = 2
+    expirement_name = "TopKExperiment3"
+
+    strategies = [BRUTE_FORCE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
+
+    if gen_data:
+        path_dataframe = pandas.DataFrame()
+
+        for strat in strategies:
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name)
+
+        path_dataframe.to_csv(f"./results/{expirement_name}/topk-experiment-3-paths.csv", index=False)
+
+    # Plot Data
+    path_dataframe = pandas.read_csv(f"./results/{expirement_name}/topk-experiment-3-paths.csv")
+
+    plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
+
+def run_topk_experiment_4(gen_data):
+    filename = "data/charts.csv" # small file for debugging
+    dataframe = pandas.read_csv(filename, encoding="latin1")
+    average = 2
+    num_of_points = 1
+    expirement_name = "TopKExperiment4"
+
+    strategies = [BRUTE_FORCE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
+
+    if gen_data:
+        path_dataframe = pandas.DataFrame()
+
+        for strat in strategies:
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name)
+
+        path_dataframe.to_csv(f"./results/{expirement_name}/topk-experiment-4-paths.csv", index=False)
+
+    # Plot Data
+    path_dataframe = pandas.read_csv(f"./results/{expirement_name}/topk-experiment-4-paths.csv")
+
+    plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
+
+
 ##################
 # MAIN FUNCTION  #
 ##################
