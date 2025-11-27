@@ -11,7 +11,7 @@ import sys
 from plotting import *
 from dataset_gen import *
 from dictionary_manipulation import *
-from datastructure_experiments import *
+from dictionary_population_experiments import *
 
 # experiment imports
 import time
