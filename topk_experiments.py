@@ -1,3 +1,9 @@
+# Alexandre Dufresne-Nappert
+# Assignment 3
+# Nov 26 2025
+# File Containing Top K Experiments and Helper Functions
+
+# Imports
 from plotting import *
 from dataset_gen import *
 from dictionary_manipulation import *

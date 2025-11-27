@@ -1,3 +1,9 @@
+# Alexandre Dufresne-Nappert
+# Assignment 3
+# Nov 26 2025
+# File Containing Plotting Helper Functions
+
+# Imports
 import matplotlib.pyplot as plt
 import pandas
 import os

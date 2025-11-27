@@ -1,3 +1,9 @@
+# Alexandre Dufresne-Nappert
+# Assignment 3
+# Nov 26 2025
+# File with functions to create smaller datasets
+
+# Imports
 import pandas
 from constants import *
 

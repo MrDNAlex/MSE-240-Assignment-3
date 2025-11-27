@@ -1,3 +1,9 @@
+# Alexandre Dufresne-Nappert
+# Assignment 3
+# Nov 26 2025
+# File Containing Dictonary Manipulation Helper Functions
+
+# Imports
 from constants import *
 import ast
 import time
@@ -26,8 +32,6 @@ from datastructures.priority_queue.adaptable_heap_priority_queue import Adaptabl
 from datastructures.search_tree.binary_search_tree_op1 import TreeMapOp1
 from datastructures.search_tree.avl_tree_op1 import AVLTreeMapOp1 
 from datastructures.search_tree.avl_tree_op2 import AVLTreeMapOp2
-
-
 
 def initialize_dictionary(strategy : str):
     """Initializes an empty dictionary/map object"""

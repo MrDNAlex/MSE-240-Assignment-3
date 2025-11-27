@@ -1,3 +1,8 @@
+# Alexandre Dufresne-Nappert
+# Assignment 3
+# Nov 26 2025
+# File containing Constants used in this Assignment
+
 DEFAULT_RANDOM_SEED = 20251128
 
 # Base Data Structures

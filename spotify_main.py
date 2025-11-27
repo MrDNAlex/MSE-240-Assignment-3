@@ -1,8 +1,9 @@
-# Your name
-# Which assignment/problem this is
-# The date that the code was written
-# A description of what the program does
+# Alexandre Dufresne-Nappert
+# Assignment 3
+# Nov 24-26 2025
+# Main File to run Experiments from
 
+# Imports
 import sys
 from dictionary_population_experiments import *
 from topk_experiments import *
