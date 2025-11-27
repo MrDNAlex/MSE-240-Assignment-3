@@ -185,7 +185,7 @@ def run_experiment_4(gen_data : bool):
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, experiment_name, 20)
+            path_dataframe[strat] = populate_experiment_1(dataframe, strat, average, experiment_name, 10)
 
         path_dataframe.to_csv(f"./results/{experiment_name}/populate-experiment-4-paths.csv", index=False)
 
@@ -225,6 +225,7 @@ def run_experiment_5(gen_data: bool):
                 pop_results['strategy'] = strat
                 
                 results.append(pop_results)
+                print("Finished")
                 
             path_dataframe[strat] = [save_results_to_csv(results, f"populate-run", f"populate-{strat}", experiment_name)]
         

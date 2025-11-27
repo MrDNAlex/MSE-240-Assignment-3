@@ -217,17 +217,15 @@ def topk_experiment_1(dataframe, dictionary_strategy, print_output=True):
     # save output into a file
     save_results_to_csv(results_topk, "topk", "topk_experiment1")
 
-def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_data_points, average, experiment_name: str):
+def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_data_points, average, experiment_name: str, max_k: int = 101):
     
     paths = []
     num_of_steps = len(dataframe) // num_data_points
 
     for n in range(num_of_steps, len(dataframe) + 1, num_of_steps):
-
         total_results = []
 
         for avg in range(average):
-            
             results = []
             
             # Sample the Data 
@@ -236,7 +234,7 @@ def topk_experiment_custom_1(dataframe, dictionary_strategy, topk_strategy, num_
             dictionary = initialize_dictionary(dictionary_strategy)
             populate_dictionary_streams(sampled_data, dictionary)
             
-            for k in range(5, 101):
+            for k in range(5, max_k):
                 valid_top_k = create_topk_validation_set(dictionary.copy(), k)
                 
                 top_k_stats = find_top_k(dictionary.copy(), topk_strategy, valid_top_k, k)
@@ -320,7 +318,7 @@ def run_topk_experiment_3(gen_data):
 def run_topk_experiment_4(gen_data):
     filename = "data/charts.csv" # small file for debugging
     dataframe = pandas.read_csv(filename, encoding="latin1")
-    average = 2
+    average = 1
     num_of_points = 1
     expirement_name = "TopKExperiment4"
 
@@ -330,7 +328,7 @@ def run_topk_experiment_4(gen_data):
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name)
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name, 20)
 
         path_dataframe.to_csv(f"./results/{expirement_name}/topk-experiment-4-paths.csv", index=False)
 
@@ -338,7 +336,6 @@ def run_topk_experiment_4(gen_data):
     path_dataframe = pandas.read_csv(f"./results/{expirement_name}/topk-experiment-4-paths.csv")
 
     plot_strategy_comparison_topk(strategies, path_dataframe, "All", expirement_name)
-
 
 ##################
 # MAIN FUNCTION  #
@@ -360,10 +357,11 @@ if __name__ == "__main__":
     #run_experiment_2(GEN_DATA)
     #run_experiment_3(GEN_DATA)
     #run_experiment_4(GEN_DATA)
+    run_experiment_5(GEN_DATA)
     
     #run_optimization_experiment_1(GEN_DATA)
     
-    run_topk_experiment_1(GEN_DATA)
+    #run_topk_experiment_1(GEN_DATA)
     #run_topk_experiment_2(GEN_DATA)
 
     #
