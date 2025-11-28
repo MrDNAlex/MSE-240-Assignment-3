@@ -93,8 +93,9 @@ def plot_subplots_topk(paths : list[str], colors: list, labels: list[str]):
         axes[1].set_ylabel("Total Time of Operations to Find Top K Artists (ms)")
         axes[1].legend()
         
-        axes[0].scatter(bad_x, bad_y, color='red', s=75, label="Invalid TopK")
-        axes[1].scatter(bad_x, bad_y, color='red', s=75, label="Invalid TopK")
+        if not bad_rows.empty:
+            axes[0].scatter(bad_x, bad_y, color='red', s=75, label="Invalid TopK")
+            axes[1].scatter(bad_x, bad_y, color='red', s=75, label="Invalid TopK")
         
 def plot_single_strategy(paths : list[str]):
     """plot_single_strategy
