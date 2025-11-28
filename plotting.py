@@ -80,6 +80,7 @@ def plot_subplots_topk(paths : list[str], colors: list, labels: list[str]):
         bad_rows = dataframe[dataframe['valid_top_k'] == False]
         bad_x = bad_rows['k']
         bad_y = bad_rows['total_time_s']
+        bad_y_opp = bad_rows['operation_time_total_ns']
     
         # Total Time
         axes[0].plot(x_axis, dataframe['total_time_s'], color=colors[i], label=labels[i])
@@ -95,7 +96,7 @@ def plot_subplots_topk(paths : list[str], colors: list, labels: list[str]):
         
         if not bad_rows.empty:
             axes[0].scatter(bad_x, bad_y, color='red', s=75, label="Invalid TopK")
-            axes[1].scatter(bad_x, bad_y, color='red', s=75, label="Invalid TopK")
+            axes[1].scatter(bad_x, bad_y_opp*ns_to_ms, color='red', s=75, label="Invalid TopK")
         
 def plot_single_strategy(paths : list[str]):
     """plot_single_strategy

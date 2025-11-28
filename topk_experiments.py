@@ -250,7 +250,7 @@ def run_topk_experiment_1(gen_data: bool):
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name, 2501)
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name, 1001)
 
         path_dataframe.to_csv(f"./results/{expirement_name}/topk-experiment-1-paths.csv", index=False)
 
@@ -279,7 +279,7 @@ def run_topk_experiment_2(gen_data: bool):
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name, 2501)
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name, 1001)
 
         path_dataframe.to_csv(f"./results/{expirement_name}/topk-experiment-2-paths.csv", index=False)
 
@@ -302,13 +302,13 @@ def run_topk_experiment_3(gen_data: bool):
     num_of_points = 1
     expirement_name = "TopKExperiment3"
 
-    strategies = [BRUTE_FORCE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
+    strategies = [SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
 
     if gen_data:
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name, 2501)
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name, 1001)
 
         path_dataframe.to_csv(f"./results/{expirement_name}/topk-experiment-3-paths.csv", index=False)
 
@@ -331,13 +331,13 @@ def run_topk_experiment_4(gen_data: bool):
     num_of_points = 1
     expirement_name = "TopKExperiment4"
 
-    strategies = [BRUTE_FORCE, SORTED_PRIORITY_QUEUE, HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
+    strategies = [HEAP_PRIORITY_QUEUE, ADAPTABLE_PRIORITY_QUEUE]
 
     if gen_data:
         path_dataframe = pandas.DataFrame()
 
         for strat in strategies:
-            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name, 2501)
+            path_dataframe[strat] = topk_experiment_custom_1(dataframe, BUILT_IN_DICT, strat, num_of_points, average, expirement_name, 1001)
 
         path_dataframe.to_csv(f"./results/{expirement_name}/topk-experiment-4-paths.csv", index=False)
 
